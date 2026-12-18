@@ -1,0 +1,15 @@
+.destiny {font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.destiny article,.destiny-compare {margin-block:10px;padding:12px;background:var(--jade-wash);border-inline-start:2px solid var(--jade);border-radius:5px}
+.destiny article[data-kind=anchor] {background:var(--note);border-color:var(--accent)}
+.destiny article[aria-current=true] {box-shadow:inset 0 0 0 1px var(--jade)}
+.destiny-row {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:5px}
+.destiny strong {font:700 17px var(--serif);color:var(--jade);flex:1}
+.destiny-row button,.destiny-row a {border:1px solid var(--line);border-radius:5px;padding:5px 10px}
+.destiny button[aria-pressed=true] {background:var(--jade);color:var(--paper)}
+.destiny summary {color:var(--jade);cursor:pointer}
+.destiny select,.destiny input {width:100%;display:block;padding:7px 9px;background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-bottom:7px}
+.destiny form {padding:10px;margin-top:7px;border-top:1px solid var(--line)}
+.destiny .seal {background:#35685a;font:700 18px var(--serif);padding:7px 8px;color:#fff9eb;border-radius:6px 1px}
+.destiny .seal[data-sigil=月] {background:#71517d}
+.destiny .seal[data-sigil=焰] {background:#9b4832}
+.destiny .seal[data-sigil=雪] {background:#496d88}

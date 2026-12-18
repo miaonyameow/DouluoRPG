@@ -1,0 +1,30 @@
+.growth-trigger{float:right;font-size:13px;color:var(--jade);margin:0 0 4px 8px}
+dialog.training{position:fixed;margin:auto;padding:0 18px 18px;width:min(94vw,580px);max-height:84dvh;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;text-align:left;
+  font-size:14px;line-height:1.65;overflow:auto;overscroll-behavior:contain}
+.training::backdrop{background:#201e1c70;backdrop-filter:blur(3px)}
+.training header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;background:var(--paper);border-bottom:1px solid var(--line);z-index:1;font-size:17px}
+.training h4{margin:16px 0 8px;color:var(--jade)}
+.training p{font-size:13px;margin:8px 0;opacity:.85}
+.training button,.training select,.training input{border:1px solid var(--line);border-radius:5px;padding:5px 9px;font-size:14px;max-width:100%;background:var(--paper);color:inherit}
+.training button:hover,.training button[aria-pressed=true]{background:var(--jade);color:var(--paper)}
+.training button:disabled{opacity:.5}
+.aptitudes{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px}
+.aptitudes details{padding:8px;border-radius:6px;background:#8881;font-size:12px}
+.aptitudes summary{font-size:14px;cursor:pointer}
+.aptitudes b{float:right;color:var(--jade)}
+
+.plans{border-top:1px solid var(--line);padding:8px 0}
+.plans summary{color:var(--jade);cursor:pointer;font-weight:bold}
+.plans button{display:block;width:100%;margin-top:6px;text-align:left}
+.plans small{display:block;font-size:13px;white-space:normal;opacity:.9}
+
+.roll-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.ink-roll{display:flex;gap:12px;align-items:center;background:#66886c13;padding:10px 14px;
+  border-inline-start:3px solid var(--jade);color:var(--jade);line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+.ink-roll span{display:inline-block;font-size:30px}
+@media(prefers-reduced-motion:no-preference){.ink-roll span{animation:ink-die .5s ease-out}}
+@keyframes ink-die{from{transform:rotate(-210deg) scale(.35);opacity:.3}to{transform:none;opacity:1}}
+
+.ink-roll{margin-bottom:12px}

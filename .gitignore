@@ -1,0 +1,41 @@
+# Local SQLite databases & novel corpus
+data/game.db
+data/*.db-wal
+data/*.db-shm
+data/_5etools_cache/
+data/game.db-shm
+data/game.db-wal
+data/douluo_lore.db
+data/douluo_lore.db-shm
+data/douluo_lore.db-wal
+DLDLNovel/
+
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Release artifacts
+release/
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
+data/backups/
+
+# Keep local add-ons and campaign databases out of the public source tree
+backend/app/mods/*/
+frontend/src/mods/*/
+data/*.db
+data/custom_plugins/
+.env.*

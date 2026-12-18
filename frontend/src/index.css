@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Both journal palettes are defined in journal.css. */
+:root {--px-ui-scale:1.15}
+
+@layer base {
+
+
+  body {
+    background-color: rgb(var(--px-bg));
+    color: rgb(var(--px-text));
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: calc(14px * var(--px-ui-scale, 1.15));
+
+  }
+}
+
+/* ==================== GLOBAL UI FONT SIZE SCALING ==================== */
+/* Scales all UI chrome typography cleanly (including hardcoded px micro-labels)
+   without distorting fixed borders, icons, or independently controlled story text. */
+.text-\[9px\] {
+  font-size: calc(10px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.35 !important;
+}
+.text-\[10px\] {
+  font-size: calc(11px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.4 !important;
+}
+.text-\[11px\] {
+  font-size: calc(12px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.45 !important;
+}
+.text-xs {
+  font-size: calc(12.5px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.45 !important;
+}
+.text-\[13px\] {
+  font-size: calc(13.5px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.5 !important;
+}
+.text-sm {
+  font-size: calc(14.5px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.5 !important;
+}
+.text-base {
+  font-size: calc(16px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.5 !important;
+}
+.text-lg {
+  font-size: calc(18px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.45 !important;
+}
+.text-xl {
+  font-size: calc(20px * var(--px-ui-scale, 1.15)) !important;
+  line-height: 1.4 !important;
+}
+
+.marginalia-box {
+  background:var(--note);
+  color:rgb(var(--px-text));
+  border:1px solid var(--line);
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.marginalia-header {
+  background:var(--tint);
+}

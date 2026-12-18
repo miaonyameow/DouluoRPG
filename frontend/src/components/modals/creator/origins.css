@@ -1,0 +1,13 @@
+.origin-tabs,.origin-fields {display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}
+.origin-tabs button,.origin-actions button,.origin .library-mode {border:1px solid var(--line);border-radius:5px;padding:8px 10px}
+.origin-tabs button[aria-pressed=true],.origin-actions button[aria-pressed=true] {color:var(--jade);background:var(--jade-wash);font-weight:700;border-color:var(--jade)}
+.origin {max-width:640px;margin:18px auto;font-size:14px;line-height:1.8}
+.origin-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.origin-fields label {color:var(--jade);font-weight:600}
+.origin-fields select,.origin-fields input {display:block;width:100%;padding:7px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;font-weight:400}
+.origin-actions {display:flex;gap:8px;flex-wrap:wrap;margin-block:12px}
+.origin section {background:var(--jade-wash);border-inline-start:3px solid var(--jade);padding:14px 18px;margin-top:14px}
+.origin strong {font:700 18px var(--serif);color:var(--jade)}
+.origin section>* {display:block;margin-block:6px}
+.origin section .origin-actions {display:flex}
+@media(max-width:560px){.origin-tabs{grid-template-columns:1fr 1fr;font-size:13px}.origin-fields{grid-template-columns:1fr}}

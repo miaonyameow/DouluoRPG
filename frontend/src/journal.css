@@ -1,0 +1,115 @@
+:root, [data-theme="bright"] {
+  --px-bg:245 240 230; --px-panel:255 250 240; --px-panel-alt:232 223 209;
+  --px-text:59 53 50; --px-muted:112 98 80; --px-border:216 206 190;
+  --px-highlight:197 164 103; --px-gold:134 96 42; --px-accent:54 107 110;
+  --px-ok:63 115 83; --px-danger:157 63 50; --px-shadow:#a89372; --px-input-bg:#fffdf6; --px-gold-dim:138 96 45;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  --ink:#3B3532; --line:#9b763d50; --gold:#C5A467;
+  --paper:rgb(var(--px-panel)); --tint:rgb(var(--px-panel-alt)); --accent:rgb(var(--px-gold));
+  --shadow:0 12px 25px -8px #50371a29,0 3px 6px #52391d1c,0 1px 1px #63451b20;
+  --jade:#2f6158;--jade-wash:#e3eae0;--binding:#8c6844;--desk:#e4dcce;--card:#fffaf0; --note:#faf1db; --sage:#eff1e5; --primary:#3b3532; --primary-ink:#fffaf0;
+}
+[data-theme="dark"] {
+  color-scheme:dark; --px-accent:136 195 185; --px-danger:240 143 127; --px-ok:148 197 159; --px-gold-dim:187 152 97;
+  --px-bg:37 34 33; --px-panel:50 46 44; --px-panel-alt:64 57 52;
+  --px-border:103 93 80; --px-muted:190 179 159; --px-highlight:166 136 91;
+  --px-gold:219 183 122;--px-text:239 230 212; --px-input-bg:#282421;
+  --line:#d9b47655; --card:#393431; --note:#41382c; --sage:#343930;
+  --jade:#a0cbbf;--jade-wash:#374742;--binding:#aa926f;--desk:#292826;--primary:#dec18e; --primary-ink:#29241f;
+}
+* {scrollbar-width:thin;scrollbar-color:rgb(var(--px-muted)/.38) transparent}
+h1,h2,h3,h4,.rank,.portrait strong {font-family:var(--serif);letter-spacing:.065em;font-weight:700}
+button {transition:color .2s,background-color .2s,border-color .2s,transform .24s}
+button:disabled {opacity:.53;cursor:not-allowed}
+:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.ink {width:1.32em;height:1.32em;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pixel-box,.pixel-box-gold,.pixel-box-subtle,.pixel-box-wood,.pixel-box-leather,.pixel-box-parchment,.pixel-box-stage {
+  border:1px solid var(--line);border-radius:5px;box-shadow:0 2px 5px #7656380b;
+}
+.pixel-box,.pixel-box-gold,.pixel-box-subtle {background-color:var(--paper)}
+.pixel-box-parchment,.pixel-box-stage {background:var(--note)}
+.pixel-box-wood,.pixel-box-leather {background:var(--card)}
+[data-theme=dark] :is(.bg-px-danger,.bg-px-ok,.bg-px-accent).text-white {color:var(--primary-ink)}
+.fixed.inset-0 {background-color:#211b166b;backdrop-filter:blur(4px)}
+.fixed.inset-0>.pixel-box-gold,.fixed.inset-0>.pixel-box-parchment {box-shadow:var(--shadow);border-color:var(--gold);border-radius:9px;overflow:hidden}
+.fixed .border-2,.journal-panel .border-2 {border-width:1px;border-radius:4px}
+.pixel-btn,.pixel-input {border:1px solid var(--line);border-radius:5px}
+.pixel-btn:not(:disabled):hover {border-color:var(--gold);filter:brightness(.96)}
+.pixel-btn-primary {color:var(--primary-ink);background:var(--primary);font-weight:600}
+.pixel-input {color:rgb(var(--px-text));background-color:var(--px-input-bg);min-width:0}
+.pixel-input:focus {outline:1px solid var(--gold)}
+.hint {font-size:13px;color:rgb(var(--px-muted));font-weight:400}
+.hint summary {list-style:none;cursor:pointer;color:var(--accent);width:fit-content}
+div:has(> .hint) > div:first-child {display:inline-block}
+.hint:not([open]) {display:inline-block;margin-left:8px}
+/* Reading controls shared with the character record and mod books. */
+.resources,.wizard-status,.inscription-status {width:100%;display:block}
+.gauge {margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:6px;text-align:left;font-size:.93em}
+.gauge b {font-family:Georgia,var(--serif);font-weight:400}
+.gauge progress {grid-column:1/-1;width:100%;appearance:none;border:0;border-radius:3px;overflow:hidden;height:6px;background:var(--tint);color:#668d82}
+progress::-webkit-progress-bar {background:var(--tint)}
+progress::-webkit-progress-value {background:currentColor}
+progress::-moz-progress-bar {background:currentColor}
+.gauge+.gauge progress {color:#b4955e}
+.wizard-status .gauge progress {color:#7673a0}
+.inscription-status .gauge progress {color:#ab5147}
+.arcana,.wizard-status small,.urgent,.identity small {display:block;font-size:.88em;margin:6px auto 0}
+.urgent {color:rgb(var(--px-danger))}
+.spell-pips {display:grid;grid-template-columns:1fr 1fr;gap:4px 9px;margin:12px auto 0;font:14px Georgia;text-align:left;color:var(--accent)}
+.spell-pips b {font-weight:400;min-width:2em;display:inline-block}
+.spell-pips>span>span {font-size:12px;letter-spacing:1px}
+.seals {display:flex;justify-content:center;gap:6px;margin:12px 0}
+.seals span {font:600 1em var(--serif);border:1px solid var(--line);padding:2px;opacity:.72}
+.seals .stamped {background:#993e33;color:#ffefce;opacity:1}
+.story-pages {flex:1;overflow:auto;overflow-anchor:none;scrollbar-gutter:stable;padding:0 var(--space) 16px;overflow-wrap:anywhere;overscroll-behavior:contain}
+.passage {border:0;border-radius:0;box-shadow:none;background:none;max-width:100%;width:100%;padding:0}
+.passage .font-story {line-height:1.95;letter-spacing:.025em}
+/* The turn divider marks the first line of narration. Quoted paragraphs use the body style. */
+.story-text p+p {margin-top:.62em}
+.passage.action {margin-top:1.6em;padding:10px 16px 13px;background:color-mix(in srgb,var(--tint) 52%,transparent);border-radius:5px}
+.turn-bar {position:relative;color:rgb(var(--px-muted));margin:1.6em 0 1em}
+.action .turn-bar {margin:0 0 4px;font-weight:600}
+.turn-heading {display:flex;align-items:center;justify-content:center;gap:14px;padding-inline:42px;
+  font:700 1.04em var(--serif);letter-spacing:.1em;white-space:nowrap}
+.turn-heading::before,.turn-heading::after {content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.turn-heading::after {transform:rotate(180deg)}
+.turn-heading span {position:relative;background:var(--jade);color:var(--paper);padding:5px 20px 6px;
+  border-radius:2px;box-shadow:inset 0 0 0 1px var(--line);line-height:1.4}
+.turn-heading span::before,.turn-heading span::after {content:"";width:6px;height:6px;position:absolute;
+  background:var(--gold);top:50%;left:-14px;transform:translate(-50%,-50%) rotate(45deg)}
+.turn-heading span::after {left:calc(100% + 14px)}
+.turn-actions summary,.stop-stream {position:absolute;right:0;top:0;min-height:32px;display:flex;align-items:center;
+  justify-content:center;min-width:34px;cursor:pointer;list-style:none;letter-spacing:.12em;border-radius:4px}
+.turn-actions summary::-webkit-details-marker {display:none}
+.turn-actions summary:hover,.turn-actions[open] summary {color:var(--accent);background:var(--tint)}
+.action .turn-actions summary {top:-5px}
+.turn-actions div {display:flex;gap:6px;flex-wrap:wrap;justify-content:end;padding-top:10px;font-size:.9em}
+.turn-actions button {background:var(--tint);border:none;border-radius:4px;padding:6px 10px;color:inherit}
+.stop-stream {gap:5px;font-size:13px;letter-spacing:0;color:rgb(var(--px-danger));background:var(--paper)}
+.stop-stream span {font-variant-numeric:tabular-nums;color:rgb(var(--px-muted))}
+.streaming .story-text p:last-child::after {content:"";display:inline-block;height:1em;width:2px;background:var(--gold);vertical-align:middle;margin-inline:3px}
+.turn-jump {display:flex;align-items:center;justify-content:center;gap:12px;color:var(--accent);font-size:13px}
+.turn-jump button {padding:6px 8px}
+.turn-jump button:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){
+  .turn-heading {font-size:14px;gap:10px}
+  .turn-heading span {padding-inline:12px}
+  .turn-heading span::before {left:-10px}
+  .turn-heading span::after {left:calc(100% + 10px)}
+  .stop-stream span {display:none}
+}
+.notice {display:flex;gap:10px;justify-content:space-between;padding:6px 12px;margin:5px 10px;background:var(--note);font-size:.93em;overflow:auto;max-height:22vh}
+.notice details {min-width:0;overflow-wrap:anywhere}
+.notice details:not([open]) summary {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+summary {cursor:pointer}
+@media(prefers-reduced-motion:reduce){
+  .journal-root *, .journal-root *::after {transition:none!important;animation:none!important}
+}
+
+.creator-steps button {border:none;background:none;color:rgb(var(--px-muted));font-family:var(--serif);position:relative}
+.creator-steps button+button::before {content:"";position:absolute;top:50%;right:90%;width:24%;border-top:1px dashed var(--gold)}
+.creator-steps [aria-current] {color:var(--accent);background:var(--note);box-shadow:inset 0 0 0 1px var(--gold)}
+@media(max-width:600px) {
+  .creator-steps button {padding:8px 0}
+  .creator-steps button+button::before {display:none}
+}

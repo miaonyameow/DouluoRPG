@@ -1,0 +1,950 @@
+[
+  {
+    "event_key": "d1_01_awakening_noding",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 10,
+    "title": "圣魂村武魂觉醒与诺丁学院拜师",
+    "scheduled_time": "斗罗历2637年6月（唐三6岁）",
+    "location": "圣魂村 / 诺丁初级魂师学院",
+    "key_actors": [
+      "唐三",
+      "素云涛",
+      "玉小刚",
+      "小舞",
+      "唐昊"
+    ],
+    "prerequisites": [
+      "唐三在圣魂村觉醒蓝银草与昊天锤双生武魂",
+      "唐三前往诺丁学院"
+    ],
+    "canon_outcome": "唐三以先天满魂力拜玉小刚为师，结识十万年柔骨兔化形的小舞，在猎魂森林获取400年曼陀罗蛇第一魂环。",
+    "divergence_hints": "若主角提前结识玉小刚/小舞或抢走猎魂森林曼陀罗蛇，唐三的第一魂技与人际关系将发生偏移。",
+    "chapter_start_seq": 2,
+    "chapter_end_seq": 17,
+    "progress_pct": 0.35,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2637,
+    "month": 6
+  },
+  {
+    "event_key": "d1_02_shrek_enrollment",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 20,
+    "title": "索托城史莱克学院招生与七怪初聚",
+    "scheduled_time": "斗罗历2643年6月（唐三12岁）",
+    "location": "索托城 / 史莱克学院",
+    "key_actors": [
+      "唐三",
+      "小舞",
+      "戴沐白",
+      "朱竹清",
+      "宁荣荣",
+      "奥斯卡",
+      "马红俊",
+      "赵无极",
+      "弗兰德"
+    ],
+    "prerequisites": [
+      "史莱克学院在索托城外招生",
+      "唐三小舞离开诺丁学院"
+    ],
+    "canon_outcome": "史莱克七怪正式集结，唐三于第四关以暗器令赵无极吃瘪，唐昊暗中教训赵无极后离去。",
+    "divergence_hints": "若主角加入史莱克或改变宁荣荣/戴沐白的考核结果，七怪阵容与大斗魂场连胜史将改写。",
+    "chapter_start_seq": 16,
+    "chapter_end_seq": 31,
+    "progress_pct": 4.5,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2643,
+    "month": 6
+  },
+  {
+    "event_key": "d1_03_eight_spider_lances",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 30,
+    "title": "星斗大森林猎魂、泰坦巨猿掳走小舞与八蛛矛",
+    "scheduled_time": "斗罗历2643年9月（唐三12岁秋）",
+    "location": "星斗大森林外围与混合区",
+    "key_actors": [
+      "唐三",
+      "小舞",
+      "赵无极",
+      "孟依然",
+      "二明",
+      "戴沐白"
+    ],
+    "prerequisites": [
+      "奥斯卡与唐三均达30级瓶颈",
+      "超过2000年的人面魔蛛未被提前击杀"
+    ],
+    "canon_outcome": "泰坦巨猿二明现身带走小舞，唐三追击途中击杀两千年人面魔蛛并越级吸收，获得极品外附魂骨“八蛛矛”。",
+    "divergence_hints": "若人面魔蛛被主角提前猎杀或小舞行踪暴露给武魂殿，唐三将失去八蛛矛这一核心保命与后期晋级神器。",
+    "chapter_start_seq": 44,
+    "chapter_end_seq": 57,
+    "progress_pct": 13.28,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2643,
+    "month": 9
+  },
+  {
+    "event_key": "d1_04_ice_fire_well",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 40,
+    "title": "落日森林冰火两仪眼与独孤博解毒",
+    "scheduled_time": "斗罗历2644年3月（唐三13岁）",
+    "location": "天斗城 / 落日森林冰火两仪眼",
+    "key_actors": [
+      "唐三",
+      "独孤博",
+      "独孤雁",
+      "玉小刚",
+      "弗兰德"
+    ],
+    "prerequisites": [
+      "史莱克转入天斗皇家学院遭雪星亲王与独孤博驱逐",
+      "冰火两仪眼仙品药草尚完好"
+    ],
+    "canon_outcome": "独孤博掳走唐三，反被唐三以解毒方案收服为忘年交；唐三服食八角玄冰草与烈火杏娇疏百毒不侵，并带走大批仙草令史莱克七怪集体脱胎换骨。",
+    "divergence_hints": "冰火两仪眼是斗一最大机缘池；若主角先一步取走相思断肠红、绮罗郁金香或冰火双草，宁荣荣武魂进化与小舞伪装保命链将被彻底改写。",
+    "chapter_start_seq": 64,
+    "chapter_end_seq": 76,
+    "progress_pct": 19.28,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2644,
+    "month": 3
+  },
+  {
+    "event_key": "d1_05_continental_tournament",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 50,
+    "title": "全大陆高级魂师学院精英大赛与武魂城总决赛",
+    "scheduled_time": "斗罗历2645年8月（唐三14岁）",
+    "location": "天斗城 / 武魂城",
+    "key_actors": [
+      "唐三",
+      "小舞",
+      "比比东",
+      "胡列娜",
+      "玉小刚",
+      "唐昊",
+      "宁风致",
+      "尘心"
+    ],
+    "prerequisites": [
+      "史莱克代表队晋级总决赛",
+      "小舞佩戴相思断肠红参赛"
+    ],
+    "canon_outcome": "史莱克七怪逆转击败武魂殿黄金一代夺冠；赛后相思断肠红掉落暴露小舞十万年魂兽身份，唐昊炸环现身以昊天锤砸裂教皇殿救走唐三小舞。",
+    "divergence_hints": "若小舞未获相思断肠红或比比东提前布下多名封号斗罗封锁，唐昊救场将演变为死战。",
+    "chapter_start_seq": 108,
+    "chapter_end_seq": 109,
+    "progress_pct": 32.43,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2645,
+    "month": 8
+  },
+  {
+    "event_key": "d1_06_slaughter_city",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 60,
+    "title": "蓝银皇二次觉醒与杀戮之都地狱路",
+    "scheduled_time": "斗罗历2646–2648年（唐三15–17岁）",
+    "location": "瀑布秘地 / 杀戮之都",
+    "key_actors": [
+      "唐三",
+      "唐昊",
+      "胡列娜",
+      "杀戮之王"
+    ],
+    "prerequisites": [
+      "唐三完成乱披风锤法修行",
+      "蓝银皇血脉觉醒"
+    ],
+    "canon_outcome": "唐三觉醒蓝银皇并进入杀戮之都，与胡列娜联手闯过地狱路，获得杀神领域并毁掉杀戮之都平衡。",
+    "divergence_hints": "若主角在杀戮之都抢先通关地狱路或与胡列娜结盟，杀戮之王（唐晨）苏醒与修罗神考节点会提前异变。",
+    "chapter_start_seq": 136,
+    "chapter_end_seq": 146,
+    "progress_pct": 40.77,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2646,
+    "month": 5
+  },
+  {
+    "event_key": "d1_07_xiaowu_sacrifice",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 70,
+    "title": "武魂殿猎魂行动与星斗大森林小舞献祭",
+    "scheduled_time": "斗罗历2650年10月（唐三19岁）",
+    "location": "七宝琉璃宗 / 蓝电霸王龙宗 / 星斗大森林",
+    "key_actors": [
+      "比比东",
+      "菊斗罗",
+      "鬼斗罗",
+      "唐三",
+      "小舞",
+      "大明",
+      "二明",
+      "胡列娜"
+    ],
+    "prerequisites": [
+      "武魂殿发动灭宗猎魂行动",
+      "星斗大森林追捕小舞"
+    ],
+    "canon_outcome": "蓝电霸王龙宗覆灭、七宝琉璃宗重创；唐三为护小舞取骨自杀未遂，小舞灵魂献祭化作柔骨兔本相，赐予唐三十万年第六魂环与魂骨。",
+    "divergence_hints": "若主角提前向七宝/蓝电报信或介入星斗围猎，上三宗格局与小舞是否献祭将彻底改写。",
+    "chapter_start_seq": 162,
+    "chapter_end_seq": 165,
+    "progress_pct": 48.53,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2650,
+    "month": 10
+  },
+  {
+    "event_key": "d1_08_tiandou_palace_coup",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 80,
+    "title": "天斗宫变：雪清河（千仞雪）身份败露",
+    "scheduled_time": "斗罗历2651年4月（唐三20岁）",
+    "location": "天斗皇宫",
+    "key_actors": [
+      "千仞雪",
+      "雪夜大帝",
+      "雪崩",
+      "唐三",
+      "独孤博",
+      "杨无敌",
+      "蛇矛斗罗",
+      "刺豚斗罗"
+    ],
+    "prerequisites": [
+      "千仞雪潜伏天斗宫廷毒害雪夜大帝",
+      "唐三组建唐门并收服单属性四宗族"
+    ],
+    "canon_outcome": "唐三识破雪夜中毒真相，率独孤博与破之一族杀入皇宫挫败千仞雪篡位阴谋，雪崩继位并封唐三为蓝昊王。",
+    "divergence_hints": "若天斗宫变成功，千仞雪提前掌控天斗帝国，整个大陆战争格局将倒向武魂殿。",
+    "chapter_start_seq": 194,
+    "chapter_end_seq": 201,
+    "progress_pct": 58.29,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2651,
+    "month": 4
+  },
+  {
+    "event_key": "d1_09_sea_god_island",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 90,
+    "title": "史莱克七怪远渡海神岛与海神九考",
+    "scheduled_time": "斗罗历2651–2656年（唐三20–25岁）",
+    "location": "大海 / 海神岛",
+    "key_actors": [
+      "唐三",
+      "波赛西",
+      "史莱克七怪",
+      "深海魔鲸王"
+    ],
+    "prerequisites": [
+      "唐三持有瀚海乾坤罩",
+      "七怪集体出海历练"
+    ],
+    "canon_outcome": "唐三获海神九考、戴沐白等人获顶级/黑级考核，实力集体飙升至魂斗罗乃至封号斗罗，唐三拔出海神三叉戟。",
+    "divergence_hints": "海神岛闭关长达数年，期间大陆由武魂帝国大举扩张，主角在大陆端拥有极大自由操作窗口。",
+    "chapter_start_seq": 197,
+    "chapter_end_seq": 209,
+    "progress_pct": 59.17,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2651,
+    "month": 9
+  },
+  {
+    "event_key": "d1_10_twin_gods_war",
+    "book_code": "douluo_1",
+    "era": "douluo_1",
+    "event_order": 100,
+    "title": "嘉陵关决战与双神战双神",
+    "scheduled_time": "斗罗历2657年6月（唐三26岁）",
+    "location": "嘉陵关",
+    "key_actors": [
+      "唐三",
+      "小舞",
+      "比比东",
+      "千仞雪",
+      "史莱克七怪",
+      "玉小刚"
+    ],
+    "prerequisites": [
+      "武魂殿建国称武魂帝国",
+      "千仞雪成天使神、比比东成罗刹神、唐三成海神与修罗神"
+    ],
+    "canon_outcome": "唐三与小舞融汇修罗与海神双神位，击杀罗刹神比比东、击碎千仞雪神位，武魂帝国覆灭，七怪相继飞升神界。",
+    "divergence_hints": "若前序节点已改变比比东/千仞雪立场或神考归属，嘉陵关最终战将走向全新结局。",
+    "chapter_start_seq": 274,
+    "chapter_end_seq": 286,
+    "progress_pct": 81.82,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 2657,
+    "month": 6
+  },
+  {
+    "event_key": "d2_01_tianmeng_electrolux",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 10,
+    "title": "星斗大森林奇遇：天梦冰蚕与伊莱克斯神识",
+    "scheduled_time": "斗罗历12650年6月（绝世唐门第1年·霍雨浩11岁）",
+    "location": "白虎公爵府外 / 星斗大森林外围",
+    "key_actors": [
+      "霍雨浩",
+      "天梦冰蚕",
+      "伊莱克斯",
+      "贝贝",
+      "唐雅"
+    ],
+    "prerequisites": [
+      "霍雨浩离开白虎公爵府独自前往星斗大森林",
+      "天梦冰蚕从星斗逃出寻找精神属性宿体"
+    ],
+    "canon_outcome": "百万年天梦冰蚕化作霍雨浩第一智慧魂环，死灵圣法神伊莱克斯一缕残魂落入其精神之海；霍雨浩加入唐门获史莱克免试名额。",
+    "divergence_hints": "若主角具备精神属性武魂并先一步拦截天梦冰蚕，整个绝世唐门主线将彻底改写。",
+    "chapter_start_seq": 6,
+    "chapter_end_seq": 12,
+    "progress_pct": 0.23,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12650,
+    "month": 6
+  },
+  {
+    "event_key": "d2_02_shrek_freshman_exam",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 20,
+    "title": "史莱克新生考核与浩冬之力初现",
+    "scheduled_time": "斗罗历12650年12月（史莱克第1学年冬）",
+    "location": "史莱克学院外院",
+    "key_actors": [
+      "霍雨浩",
+      "王冬",
+      "萧萧",
+      "周漪",
+      "帆羽",
+      "玄子",
+      "言少哲"
+    ],
+    "prerequisites": [
+      "霍雨浩与王冬同寝并发现100%武魂融合度",
+      "新生一班由周漪执教"
+    ],
+    "canon_outcome": "霍雨浩、王冬、萧萧组合凭借璀璨中的凋零与黄金之路夺得新生考核冠军，霍雨浩成为魂导系核心弟子，获暗金恐爪熊/极北之行契机。",
+    "divergence_hints": "主角若同期入学史莱克外院，可直接参与新生考核与海神缘竞争。",
+    "chapter_start_seq": 60,
+    "chapter_end_seq": 70,
+    "progress_pct": 2.49,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12650,
+    "month": 12
+  },
+  {
+    "event_key": "d2_03_ice_empress_extreme_north",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 30,
+    "title": "极北之地猎魂：冰碧帝皇蝎献祭造魂",
+    "scheduled_time": "斗罗历12651年8月（绝世唐门第2年·霍雨浩12岁）",
+    "location": "极北之地核心圈",
+    "key_actors": [
+      "霍雨浩",
+      "天梦冰蚕",
+      "冰帝",
+      "伊莱克斯"
+    ],
+    "prerequisites": [
+      "霍雨浩突破20级瓶颈",
+      "天梦冰蚕设局说服将临四十万年天劫的冰帝"
+    ],
+    "canon_outcome": "冰帝主动献祭为霍雨浩铸造第二极致之冰武魂“冰碧帝皇蝎”，并赋予四十万年橙金色魂环与躯干骨。",
+    "divergence_hints": "极致之冰武魂是霍雨浩战力跃升的基石；极北核心圈同时隐藏雪帝与泰坦雪魔王。",
+    "chapter_start_seq": 150,
+    "chapter_end_seq": 164,
+    "progress_pct": 6.69,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12651,
+    "month": 8
+  },
+  {
+    "event_key": "d2_04_first_soul_master_tournament",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 40,
+    "title": "星罗城全大陆魂师大赛与史莱克预备队逆袭",
+    "scheduled_time": "斗罗历12652年6月（全大陆魂师大赛·霍雨浩13岁）",
+    "location": "星罗城 / 星光拍卖场",
+    "key_actors": [
+      "霍雨浩",
+      "王冬",
+      "马小桃",
+      "戴钥衡",
+      "贝贝",
+      "徐三石",
+      "笑红尘",
+      "梦红尘",
+      "镜红尘"
+    ],
+    "prerequisites": [
+      "史莱克正选队遭死神使者与邪魂师袭击重创",
+      "星光拍卖场拍卖雪帝胚胎与生灵之金"
+    ],
+    "canon_outcome": "史莱克预备队临危受命力克日月皇家魂导师学院守住万载荣耀；霍雨浩拍下生灵之金开启第三眼，并结下与明德堂笑红尘兄妹的宿敌关系。",
+    "divergence_hints": "若正选队未遇袭或星光拍卖场宝物易主，日月与史莱克的交换生协议及雪帝胚胎流向将改变。",
+    "chapter_start_seq": 268,
+    "chapter_end_seq": 269,
+    "progress_pct": 13.49,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12652,
+    "month": 6
+  },
+  {
+    "event_key": "d2_05_exchange_mingdu_snow_empress",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 50,
+    "title": "明德堂交换生、雪帝爆发与伊莱克斯燃魂造魂灵",
+    "scheduled_time": "斗罗历12654–12655年（明德堂交流·霍雨浩15–16岁）",
+    "location": "日月帝国明都 / 明德堂 / 景阳山脉",
+    "key_actors": [
+      "霍雨浩",
+      "橘子",
+      "轩梓文",
+      "镜红尘",
+      "雪帝",
+      "伊莱克斯",
+      "毒不死"
+    ],
+    "prerequisites": [
+      "霍雨浩赴明德堂交流两年半",
+      "雪帝胚胎落入霍雨浩之手"
+    ],
+    "canon_outcome": "本体宗夜袭明德堂导致雪帝胚胎暴走，伊莱克斯燃烧神识创造斗罗史上第一位“魂灵”雪帝，奠定传灵塔根基；霍雨浩与橘子产生复杂情感纠葛。",
+    "divergence_hints": "魂灵诞生是改变人类与魂兽千年矛盾的转折点；若雪帝自爆或落入本体宗，魂灵体系将推迟甚至消失。",
+    "chapter_start_seq": 481,
+    "chapter_end_seq": 495,
+    "progress_pct": 25.94,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12654,
+    "month": 10
+  },
+  {
+    "event_key": "d2_06_sea_god_fate_and_ruishou",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 60,
+    "title": "海神缘相亲大会、穆恩羽化与帝皇瑞兽命运接引",
+    "scheduled_time": "斗罗历12656年5月（海神缘·霍雨浩17岁）",
+    "location": "史莱克学院海神湖 / 星斗大森林",
+    "key_actors": [
+      "霍雨浩",
+      "王冬儿",
+      "王秋儿",
+      "穆恩",
+      "帝天",
+      "瑞兽三眼金猊"
+    ],
+    "prerequisites": [
+      "霍雨浩归校并参加海神缘",
+      "王冬恢复女儿身王冬儿"
+    ],
+    "canon_outcome": "海神阁主穆恩坐化前将黄金古树与宿老重托交给新一代；海神缘上霍雨浩与王冬儿确立恋情；星斗瑞兽化形王秋儿入世，引发乾坤问情谷宿命纠葛。",
+    "divergence_hints": "穆恩坐化后史莱克最高威慑减弱，圣灵教与日月帝国开始加速全面战争部署。",
+    "chapter_start_seq": 617,
+    "chapter_end_seq": 631,
+    "progress_pct": 33.79,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12656,
+    "month": 5
+  },
+  {
+    "event_key": "d2_07_second_tournament_tang_sect",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 70,
+    "title": "明都地下魂师大赛、乾坤问情谷与王秋儿献祭",
+    "scheduled_time": "斗罗历12657年8月（明都大赛与乾坤问情谷·霍雨浩18岁）",
+    "location": "明都 / 乾坤问情谷 / 星斗大森林",
+    "key_actors": [
+      "霍雨浩",
+      "王冬儿",
+      "王秋儿",
+      "贝贝",
+      "唐雅",
+      "叶夕水",
+      "钟离乌",
+      "帝天"
+    ],
+    "prerequisites": [
+      "唐门代表队在明都参赛",
+      "圣灵教控制邪化唐雅"
+    ],
+    "canon_outcome": "唐门扬名并重创日月威信；乾坤问情谷后王冬儿沉睡苏醒为唐舞桐，王秋儿在星斗大森林为救霍雨浩献祭赋予命运之力。",
+    "divergence_hints": "唐雅若提前获救或乾坤问情谷遭干预，霍雨浩的情感线与帝皇瑞兽命运之力归属将剧变。",
+    "chapter_start_seq": 996,
+    "chapter_end_seq": 1010,
+    "progress_pct": 56.76,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12657,
+    "month": 8
+  },
+  {
+    "event_key": "d2_08_sun_moon_war_spirit_pagoda",
+    "book_code": "douluo_2",
+    "era": "douluo_2",
+    "event_order": 80,
+    "title": "日月帝国侵吞天魂斗灵、传灵塔建立与终战成神",
+    "scheduled_time": "斗罗历12660–12664年（日月统一战与成神·霍雨浩21–25岁）",
+    "location": "明斗山脉 / 史莱克城 / 日月帝国边境",
+    "key_actors": [
+      "霍雨浩",
+      "唐舞桐",
+      "徐天然",
+      "橘子",
+      "叶夕水",
+      "龙逍遥",
+      "戴浩",
+      "帝天"
+    ],
+    "prerequisites": [
+      "徐天然篡权发动大陆统一战争",
+      "圣灵教与日月帝国深度绑定"
+    ],
+    "canon_outcome": "日月帝国攻灭天魂与斗灵，霍雨浩创立传灵塔与兽神帝天达成魂灵停战协议，最终覆灭圣灵教、与橘子签下和平协定，继承情绪之神位飞升神界。",
+    "divergence_hints": "若天魂帝国未迅速崩盘或传灵塔由他人主导，斗三前的万年格局将被重塑。",
+    "chapter_start_seq": 1150,
+    "chapter_end_seq": 1154,
+    "progress_pct": 65.88,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 12660,
+    "month": 4
+  },
+  {
+    "event_key": "d3_01_tang_wulin_naer",
+    "book_code": "douluo_3",
+    "era": "douluo_3",
+    "event_order": 10,
+    "title": "傲来城蓝银草觉醒、收留娜儿与东海零班",
+    "scheduled_time": "斗罗历22650年6月（龙王传说第1年·唐舞麟6岁）",
+    "location": "傲来城 / 东海城东海学院",
+    "key_actors": [
+      "唐舞麟",
+      "娜儿",
+      "古月",
+      "舞长空",
+      "谢邂",
+      "许小言",
+      "邙天"
+    ],
+    "prerequisites": [
+      "蓝银草残次武魂觉醒但身负金龙王封印",
+      "银龙王分身娜儿与古月先后入世"
+    ],
+    "canon_outcome": "唐舞麟拜邙天学锻造、与失忆银发少女娜儿相伴三年后分离；入东海学院零班师从冷傲剑客舞长空，结识古月与谢邂并突破第一道金龙王封印。",
+    "divergence_hints": "娜儿与古月实为银龙王分裂的人类善念与魂兽执念，前期极度隐秘。",
+    "chapter_start_seq": 34,
+    "chapter_end_seq": 49,
+    "progress_pct": 1.38,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 22650,
+    "month": 6
+  },
+  {
+    "event_key": "d3_02_shrek_monster_academy",
+    "book_code": "douluo_3",
+    "era": "douluo_3",
+    "event_order": 20,
+    "title": "考入史莱克学院与远赴星罗大陆交流",
+    "scheduled_time": "斗罗历22658–22660年（史莱克与星罗交流·唐舞麟14–16岁）",
+    "location": "史莱克城 / 星罗大陆怪物学院",
+    "key_actors": [
+      "唐舞麟",
+      "古月",
+      "谢邂",
+      "许小言",
+      "原恩夜辉",
+      "乐正宇",
+      "叶星澜",
+      "徐笠智",
+      "云冥",
+      "蔡月儿"
+    ],
+    "prerequisites": [
+      "零班通过史莱克严苛入学考核",
+      "唐舞麟成为一字斗铠师与锻造宗师"
+    ],
+    "canon_outcome": "当代史莱克七怪雏形确立，唐舞麟当选班长并率队出使星罗大陆，在全大陆青年高级魂师精英大赛击败怪物学院八大天王，并踏入星罗龙谷获龙族秘辛。",
+    "divergence_hints": "龙谷与黄金龙枪是唐舞麟血脉成长的关键节点。",
+    "chapter_start_seq": 673,
+    "chapter_end_seq": 673,
+    "progress_pct": 33.58,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 22658,
+    "month": 9
+  },
+  {
+    "event_key": "d3_03_shrek_city_destruction",
+    "book_code": "douluo_3",
+    "era": "douluo_3",
+    "event_order": 30,
+    "title": "弑神级定装魂导炮弹轰炸：史莱克城与唐门总部毁灭",
+    "scheduled_time": "斗罗历22662年5月（史莱克城毁灭·唐舞麟18岁）",
+    "location": "史莱克城",
+    "key_actors": [
+      "云冥",
+      "雅莉",
+      "唐舞麟",
+      "圣灵教",
+      "千古东风",
+      "唐门"
+    ],
+    "prerequisites": [
+      "圣灵教勾结联邦鹰派与传灵塔高层千古东风",
+      "两枚十二级弑神级定装魂导炮弹走私入城"
+    ],
+    "canon_outcome": "两枚十二级魂导炮弹引爆摧毁两万年史莱克城，擎天斗罗云冥献祭自身化作护盾护住黄金古树种子与海神湖核心，唐舞麟肩负重建史莱克与唐门重任。",
+    "divergence_hints": "斗三最大悲剧转折点；若主角提前查出十二级炮弹走私线并预警云冥，史莱克城存亡与联邦格局将彻底逆转。",
+    "chapter_start_seq": 905,
+    "chapter_end_seq": 910,
+    "progress_pct": 45.43,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 22662,
+    "month": 5
+  },
+  {
+    "event_key": "d3_04_blood_god_legion",
+    "book_code": "douluo_3",
+    "era": "douluo_3",
+    "event_order": 40,
+    "title": "血神军团历练与深渊通道初探",
+    "scheduled_time": "斗罗历22663–22665年（血神军团与深渊初探·唐舞麟19–21岁）",
+    "location": "极北血神军团驻地 / 深渊通道",
+    "key_actors": [
+      "唐舞麟",
+      "张幻云",
+      "血一",
+      "深渊圣君",
+      "阿如恒"
+    ],
+    "prerequisites": [
+      "唐舞麟从军积蓄力量以抗衡联邦鹰派",
+      "深渊位面持续渗透斗罗星"
+    ],
+    "canon_outcome": "唐舞麟屡立战功晋升血神营核心，首次正面接触深渊百帝与深渊位面吞噬计划，同时与本体宗、战神殿结缘并完成四字斗铠锻造铺垫。",
+    "divergence_hints": "深渊通道一旦提前失守，极北与联邦北方将面临毁灭性入侵。",
+    "chapter_start_seq": 934,
+    "chapter_end_seq": 949,
+    "progress_pct": 46.9,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 22663,
+    "month": 3
+  },
+  {
+    "event_key": "d3_05_silver_dragon_joust_and_war",
+    "book_code": "douluo_3",
+    "era": "douluo_3",
+    "event_order": 50,
+    "title": "比武招亲大会、史莱克重建与反攻传灵塔圣灵教",
+    "scheduled_time": "斗罗历22666–22667年（比武招亲与史莱克重建·唐舞麟22–23岁）",
+    "location": "明都 / 永恒天空城 / 史莱克旧址",
+    "key_actors": [
+      "唐舞麟",
+      "古月娜",
+      "千古丈廷",
+      "千古东风",
+      "陈新杰",
+      "魔皇"
+    ],
+    "prerequisites": [
+      "古月与娜儿融合成完整银龙王古月娜并成为传灵塔副塔主",
+      "唐舞麟成为当代海神阁主与唐门门主"
+    ],
+    "canon_outcome": "唐舞麟于五神之决与比武招亲大会力挫千古丈廷，粉碎传灵塔与圣灵教阴谋，重立史莱克城与永恒天空城。",
+    "divergence_hints": "唐舞麟与古月娜之间的人类与魂兽立场冲突在此阶段达到顶峰。",
+    "chapter_start_seq": 1309,
+    "chapter_end_seq": 1324,
+    "progress_pct": 65.97,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 22666,
+    "month": 8
+  },
+  {
+    "event_key": "d3_06_abyss_final_and_ice_seal",
+    "book_code": "douluo_3",
+    "era": "douluo_3",
+    "event_order": 60,
+    "title": "深渊全面入侵、吞噬深渊进化与金银龙王永冻冰封",
+    "scheduled_time": "斗罗历22669年11月（深渊终战与永冻冰封·唐舞麟25岁）",
+    "location": "极北之地 / 斗罗大陆战区",
+    "key_actors": [
+      "唐舞麟",
+      "古月娜",
+      "深渊圣君",
+      "唐昊",
+      "阿银",
+      "帝天",
+      "史莱克七怪"
+    ],
+    "prerequisites": [
+      "圣灵教引爆深渊全线通道",
+      "斗罗位面之主唐昊与生命核心阿银出手"
+    ],
+    "canon_outcome": "唐舞麟与古月娜联手借唐三留下的后手斩杀深渊圣君，斗罗星反吞噬深渊能量进化为半神界；然因人兽大义难两全，古月娜自戕于黄金龙枪、唐舞麟殉情，二人被永恒之冰冰封万年。",
+    "divergence_hints": "若二人提前找到人兽共生方案（如提前星际移民），永冻冰封悲剧或可避免。",
+    "chapter_start_seq": 1997,
+    "chapter_end_seq": 1997,
+    "progress_pct": 100.0,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": 22669,
+    "month": 11
+  },
+  {
+    "event_key": "d4_01_lan_xuanyu_egg_and_nana",
+    "book_code": "douluo_4",
+    "era": "douluo_4",
+    "event_order": 10,
+    "title": "极北冰蛋诞生蓝轩宇与失忆娜娜执教",
+    "scheduled_time": "斗四开局（蓝轩宇出生至12岁）",
+    "location": "极北之地 / 天罗星紫萝城 / 天斗星",
+    "key_actors": [
+      "蓝轩宇",
+      "古月娜",
+      "唐舞麟",
+      "白秀秀",
+      "蓝潇",
+      "南澄",
+      "钱磊",
+      "刘锋"
+    ],
+    "prerequisites": [
+      "古魂兽研究所于极北发现神秘冰蛋",
+      "古月娜与唐舞麟失忆苏醒化名娜娜与唐乐"
+    ],
+    "canon_outcome": "蓝轩宇孵化出生被蓝潇南澄收养，觉醒双生蓝银草（实为金银龙王血脉），拜失忆的古月娜（娜娜）为师，在天斗星结识十万年魔魂大白鲨冻千秋（白秀秀）。",
+    "divergence_hints": "娜娜与唐乐在前期均不知彼此与蓝轩宇的真实血缘关系。",
+    "chapter_start_seq": 7,
+    "chapter_end_seq": 22,
+    "progress_pct": 0.4,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": null,
+    "month": null
+  },
+  {
+    "event_key": "d4_02_shrek_star_war_class",
+    "book_code": "douluo_4",
+    "era": "douluo_4",
+    "event_order": 20,
+    "title": "考入史莱克学院、精灵星帝天渡劫与星战实验班",
+    "scheduled_time": "斗四前中期",
+    "location": "母星史莱克学院 / 精灵星 / 龙源星",
+    "key_actors": [
+      "蓝轩宇",
+      "白秀秀",
+      "蓝梦琴",
+      "钱磊",
+      "刘锋",
+      "原恩辉辉",
+      "唐雨格",
+      "帝天",
+      "树老"
+    ],
+    "prerequisites": [
+      "蓝轩宇团队通过史莱克考核",
+      "兽神帝天临近百万年最后天劫"
+    ],
+    "canon_outcome": "蓝轩宇率三十三天翼崛起，在精灵星被帝天认作龙神血脉传人并成为其魂灵护道；团队进入史莱克星战实验班并开始执行高危斗天者星际任务。",
+    "divergence_hints": "帝天化作魂灵与永恒之树亲和是蓝轩宇凝聚龙神血脉的关键支柱。",
+    "chapter_start_seq": 550,
+    "chapter_end_seq": 563,
+    "progress_pct": 30.35,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": null,
+    "month": null
+  },
+  {
+    "event_key": "d4_03_dragon_horse_infiltration",
+    "book_code": "douluo_4",
+    "era": "douluo_4",
+    "event_order": 30,
+    "title": "唐舞麟古月娜恢复记忆与潜伏天龙星升龙大赛",
+    "scheduled_time": "斗四中后期",
+    "location": "天龙星 / 天马星 / 龙界",
+    "key_actors": [
+      "蓝轩宇",
+      "白秀秀",
+      "唐舞麟",
+      "古月娜",
+      "天龙首座",
+      "曙光龙骑士"
+    ],
+    "prerequisites": [
+      "娜娜在宇宙险境护徒力竭坠入恒星被唐舞麟所救恢复记忆",
+      "斗罗联邦与龙马联邦冲突升级"
+    ],
+    "canon_outcome": "蓝轩宇以“蓝”之名潜伏天龙星夺取升龙大赛冠军，进入龙界洗礼龙神骨骸并成为次座级龙骑士，借天龙星资源带领三十三天翼突破神级。",
+    "divergence_hints": "若蓝轩宇潜伏身份提前暴露，龙马星系与斗罗联邦将提早全面爆发星际总决战。",
+    "chapter_start_seq": 1082,
+    "chapter_end_seq": 1093,
+    "progress_pct": 59.73,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": null,
+    "month": null
+  },
+  {
+    "event_key": "d4_04_crimson_realm_dragon_god",
+    "book_code": "douluo_4",
+    "era": "douluo_4",
+    "event_order": 40,
+    "title": "深红之域决战、成就龙神神王与大神圈回归",
+    "scheduled_time": "斗四终局",
+    "location": "龙马星系 / 斗罗星",
+    "key_actors": [
+      "蓝轩宇",
+      "白秀秀",
+      "唐舞麟",
+      "古月娜",
+      "唐三",
+      "深红之母",
+      "天龙首座"
+    ],
+    "prerequisites": [
+      "深红之域吞噬星系逼近龙马与斗罗",
+      "蓝轩宇集齐龙神本源渡神王劫"
+    ],
+    "canon_outcome": "蓝轩宇成就至高神王龙神，联合斗罗联邦与龙马星系击溃深红之母，建立神龙界域；大神圈如期回归，唐三一家四代终团圆，小舞病逝后唐三转世重生寻妻。",
+    "divergence_hints": "接续《史莱克天团》及后续斗五世界观。",
+    "chapter_start_seq": 1791,
+    "chapter_end_seq": 1793,
+    "progress_pct": 99.65,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": null,
+    "month": null
+  },
+  {
+    "event_key": "g45_01_shrek_millennium_exam",
+    "book_code": "gaiden_shrek",
+    "era": "douluo_4",
+    "event_order": 50,
+    "title": "大神圈回归千年后：史莱克天团新生考核",
+    "scheduled_time": "大神圈回归斗罗星千年后（斗4.5）",
+    "location": "斗罗星史莱克学院",
+    "key_actors": [
+      "霍斩疾",
+      "唐舞麟",
+      "古月娜",
+      "长弓威"
+    ],
+    "prerequisites": [
+      "斗罗神界锚定斗罗星，永恒之树蜕变为神之树"
+    ],
+    "canon_outcome": "以众神王后裔与新秀为核心的史莱克新生代展开高规格考核与试炼，展示回归后两大神界鼎盛时期的斗罗新秩序。",
+    "divergence_hints": "适合作为“神界回归后新时代”的高魔背景入口。",
+    "chapter_start_seq": 2,
+    "chapter_end_seq": 3,
+    "progress_pct": 2.63,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": null,
+    "month": null
+  },
+  {
+    "event_key": "g25_01_god_realm_turmoil",
+    "book_code": "gaiden_shenjie",
+    "era": "god_realm",
+    "event_order": 10,
+    "title": "毁灭之神政变、金龙王破封与唐舞麟降临斗罗",
+    "scheduled_time": "斗二与斗三之间（斗2.5）",
+    "location": "斗罗神界 / 斗罗大陆",
+    "key_actors": [
+      "唐三",
+      "小舞",
+      "毁灭之神",
+      "生命女神",
+      "霍雨浩",
+      "唐舞麟",
+      "金龙王"
+    ],
+    "prerequisites": [
+      "毁灭之神主张扩张神界而唐三预感时空乱流",
+      "金龙王被囚禁于神界禁地"
+    ],
+    "canon_outcome": "毁灭之神囚禁唐三扩张神界，触发时空乱流与金龙王破封；唐三击杀金龙王却无法阻止其精华灌入幼子唐舞麟体内，只得将唐舞麟送往斗罗大陆并设十八道封印，神界被卷入黑洞失联。",
+    "divergence_hints": "这是斗三整部剧情的前置总开关：神界失联与金龙王血脉落入人间。",
+    "chapter_start_seq": 21,
+    "chapter_end_seq": 22,
+    "progress_pct": 18.83,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": null,
+    "month": null
+  },
+  {
+    "event_key": "g35_01_great_god_circle",
+    "book_code": "gaiden_tangmen",
+    "era": "god_realm",
+    "event_order": 20,
+    "title": "黑洞众神之战与七大神界融合为大神圈",
+    "scheduled_time": "斗三与斗四之间（斗3.5）",
+    "location": "宇宙黑洞时空乱流",
+    "key_actors": [
+      "唐三",
+      "霍雨浩",
+      "长弓威",
+      "海龙",
+      "叶音竹",
+      "融念冰",
+      "天痕"
+    ],
+    "prerequisites": [
+      "斗罗神界被黑洞困住并遭遇另外六大神界"
+    ],
+    "canon_outcome": "唐三运筹帷幄率斗罗众神赢下众神之战取得主导权，融合七大神界组建“大神圈”突破黑洞并锁定斗罗星坐标返航。",
+    "divergence_hints": "直接决定斗四结局大神圈回归与唐三一家团聚。",
+    "chapter_start_seq": 90,
+    "chapter_end_seq": 92,
+    "progress_pct": 97.27,
+    "visibility": "public",
+    "event_tier": "major",
+    "year": null,
+    "month": null
+  }
+]

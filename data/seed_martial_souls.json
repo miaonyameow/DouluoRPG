@@ -1,0 +1,1859 @@
+[
+  {
+    "id": "ms_lanyincao",
+    "name": "蓝银草",
+    "category": "控制",
+    "soul_form": "植物武魂",
+    "type": "控制系植物武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "木",
+      "生命"
+    ],
+    "traits": "极强韧性与生命力、广泛亲和植物；若无皇者血脉觉醒则先天魂力极低。",
+    "description": "斗罗大陆最常见的基础植物武魂，常被视作标准废武魂；但韧性极佳，可走毒素、缠绕控制路线，极少数拥有蓝银皇血脉者可二次觉醒蜕变为超级武魂。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "唐三（初期）",
+      "唐雅",
+      "唐舞麟（初期）"
+    ],
+    "suggested_ring_styles": "缠绕、寄生、蛛网束缚、毒素附着、范围藤蔓控场",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_chutou",
+    "name": "锄头",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "金",
+      "物理"
+    ],
+    "traits": "农具类基础器武魂，锋利度与魂力传导性极差，几乎难以修炼至大魂师以上。",
+    "description": "平民村落常见的农具器武魂，缺乏元素属性与特殊机制，仅能作为粗重近战钝器使用。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "圣魂村村民"
+    ],
+    "suggested_ring_styles": "重劈、蓄力砸击、破土震荡",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_liandao",
+    "name": "镰刀",
+    "category": "敏攻",
+    "soul_form": "器武魂",
+    "type": "敏攻系器武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "金",
+      "锐利"
+    ],
+    "traits": "低阶农具器武魂，偶有良性变异为死神魔镰或血月镰刀的可能。",
+    "description": "外形为弯钩铁镰，本身品质平庸，但胜在出招刁钻，若吸收利刃或暗影类魂环可勉强走偷袭割裂流。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "平民魂师"
+    ],
+    "suggested_ring_styles": "弯月斩、勾魂裂切、嗜血连击",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_luosanpao",
+    "name": "罗三炮",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "光",
+      "震荡"
+    ],
+    "traits": "蓝电霸王龙恶性变异产物，离体兽武魂，先天魂力被卡死在半级与二十九级瓶颈。",
+    "description": "玉小刚的恶性变异武魂，外形似猪如犬却隐含微弱龙威；攻击方式滑稽却附带低阶震荡与昏睡效果，具备与光明圣龙系组成三位一体武魂融合技的奇特潜力。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "玉小刚"
+    ],
+    "suggested_ring_styles": "放屁如打雷（轰天裂地罗三炮）、震荡冲击、圣龙融合",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_feitie",
+    "name": "残剑 / 废铁",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "金"
+    ],
+    "traits": "残缺金属器武魂，结构脆弱但可塑性高，极少数人可通过奇遇重铸剑心。",
+    "description": "常见于铁匠村落的低阶金属武魂，魂力灌注效率低，需靠后天锻造意境或极品金属魂兽魂环弥补。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "铁匠学徒"
+    ],
+    "suggested_ring_styles": "断刃突刺、铁壁格挡、破锋一击",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xiaocao_flower",
+    "name": "柔心草 / 蒲公英",
+    "category": "辅助",
+    "soul_form": "植物武魂",
+    "type": "辅助系植物武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "木",
+      "风"
+    ],
+    "traits": "微弱气息安抚与随风散播花粉，战斗力近乎为零。",
+    "description": "普通花草系武魂，常用于基础医疗辅助或侦查微风动向，修炼瓶颈出现较早。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "民间辅助魂师"
+    ],
+    "suggested_ring_styles": "花粉迷雾、微风感知、轻愈术",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_shizi",
+    "name": "石块 / 鹅卵石",
+    "category": "防御",
+    "soul_form": "器武魂",
+    "type": "防御系器武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "土"
+    ],
+    "traits": "质地坚硬但魂力亲和低，适合极早期肉盾过渡。",
+    "description": "最朴素的土系器武魂，可将皮肤略微石化或投掷石块，缺乏高阶成长上限。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2"
+    ],
+    "notable_users": [
+      "低阶防御魂师"
+    ],
+    "suggested_ring_styles": "石肤硬化、飞石连击、岩石屏障",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_tuzi_common",
+    "name": "普通白兔",
+    "category": "敏攻",
+    "soul_form": "兽武魂",
+    "type": "敏攻系兽武魂",
+    "quality_grade": "D",
+    "quality_label": "废武魂",
+    "attributes": [
+      "敏捷"
+    ],
+    "traits": "仅提供轻度弹跳与听觉增强，无柔骨魅兔的近身格斗与魅惑天赋。",
+    "description": "普通家兔兽武魂，速度尚可但攻防俱弱，常担任斥候或传令兵。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "初级魂师学院学员"
+    ],
+    "suggested_ring_styles": "疾步跃迁、听风辨位、兔影闪避",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_dulang",
+    "name": "独狼",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "风",
+      "野性"
+    ],
+    "traits": "均衡的近战兽武魂，附体后力量、速度与爪击全面小幅提升。",
+    "description": "武魂殿执事素云涛的代表性兽武魂，中规中矩、易于上手，适合吸收狼类或犬科魂兽魂环。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "素云涛"
+    ],
+    "suggested_ring_styles": "狼爪撕裂、疾风扑击、群狼啸月、嗜血狂化",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_tiejian",
+    "name": "精钢长剑",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "金",
+      "锐利"
+    ],
+    "traits": "标准剑类器武魂，招式堂正，适合搭配各系剑法与魂导剑技。",
+    "description": "大陆军伍与学院最普及的兵器武魂之一，平衡耐用，上限依赖魂师自身剑意与魂环品质。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "帝国军官",
+      "剑道魂师"
+    ],
+    "suggested_ring_styles": "剑气斩、连环刺、破甲剑芒、护体剑罡",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_tiefu",
+    "name": "开山战斧",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "金",
+      "重击"
+    ],
+    "traits": "力量增幅显著，出手势大力沉但攻速偏慢。",
+    "description": "重兵器武魂，破防能力优于普通长剑，适合近身硬拼与阵地冲锋。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "重装魂师"
+    ],
+    "suggested_ring_styles": "裂地斩、旋风斧影、霸体震荡",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_fengleng",
+    "name": "疾风雀",
+    "category": "敏攻",
+    "soul_form": "兽武魂",
+    "type": "敏攻系兽武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "风",
+      "飞行"
+    ],
+    "traits": "具备低空滑翔与高机动侦查能力，单体爆发偏弱。",
+    "description": "常见飞行类敏攻兽武魂，在学院战队中常司职高空侦查与骚扰牵制。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "敏攻斥候"
+    ],
+    "suggested_ring_styles": "风刃连射、疾风俯冲、羽翼加速",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_qingten",
+    "name": "鬼藤",
+    "category": "控制",
+    "soul_form": "植物武魂",
+    "type": "控制系植物武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "木",
+      "毒"
+    ],
+    "traits": "带倒刺与微麻痹毒素的坚韧藤蔓，是蓝银草的常规上位替代。",
+    "description": "中阶控制系植物武魂，天生附带荆棘倒刺与轻度神经毒素，适合中距离限制敌人行动。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2"
+    ],
+    "notable_users": [
+      "植物学院学员"
+    ],
+    "suggested_ring_styles": "荆棘绞杀、麻痹刺藤、鬼藤囚牢",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_tiejiadun",
+    "name": "玄铁重盾",
+    "category": "防御",
+    "soul_form": "器武魂",
+    "type": "防御系器武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "金",
+      "土"
+    ],
+    "traits": "物理防御扎实，但对精神攻击与极致元素穿透抗性有限。",
+    "description": "军团前排常见的盾牌器武魂，擅长吸收正面冲击与掩护后排辅助系魂师。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "帝国盾卫"
+    ],
+    "suggested_ring_styles": "铁壁守护、盾击震退、不动如山",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_baodou",
+    "name": "肉包子 / 灵米饭",
+    "category": "食物",
+    "soul_form": "器武魂",
+    "type": "食物系器武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "生命",
+      "恢复"
+    ],
+    "traits": "稳定恢复体力与少量魂力，需吟唱魂咒制造。",
+    "description": "斗罗大陆民间常见的食物系武魂，虽不如奥斯卡的香肠奇效多变，却胜在稳定实用，深受佣兵与军队欢迎。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "后勤食物系魂师"
+    ],
+    "suggested_ring_styles": "回元大包、迅捷米团、暖胃祛毒汤",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_shezhang",
+    "name": "蛇矛（普通蛇杖）",
+    "category": "控制",
+    "soul_form": "器武魂",
+    "type": "控制系器武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "毒",
+      "金"
+    ],
+    "traits": "中距离突刺兼附带蛇毒侵蚀，柔韧诡谲。",
+    "description": "龙公蛇婆一脉的常见外围蛇杖变体，长短兼备，既可近战点刺也可释放毒雾。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "孟依然",
+      "朝天香"
+    ],
+    "suggested_ring_styles": "蛇刃突刺、毒牙连击、蛇影缠身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_juzi",
+    "name": "橘子",
+    "category": "食物",
+    "soul_form": "植物武魂",
+    "type": "食物系植物武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "木",
+      "恢复"
+    ],
+    "traits": "以果瓣提供持续魂力回复与清醒提神效果，在日月帝国常与魂导师体系结合。",
+    "description": "斗二时代橘子的武魂，本身战力有限，但在魂导师体系中可专攻高阶魂导器研发与战地续航。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "橘子"
+    ],
+    "suggested_ring_styles": "清心橘瓣、回灵甘露、聚能果香",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_binggong",
+    "name": "寒铁长弓",
+    "category": "敏攻",
+    "soul_form": "器武魂",
+    "type": "敏攻系器武魂",
+    "quality_grade": "C",
+    "quality_label": "普通武魂",
+    "attributes": [
+      "冰",
+      "远程"
+    ],
+    "traits": "中远程精准点射，附带轻微减速寒气。",
+    "description": "弓箭类远程器武魂，擅长风筝拉扯与弱点狙杀，惧怕高机动近身突袭。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "远程魂师"
+    ],
+    "suggested_ring_styles": "寒冰连矢、穿云破甲箭、冰霜箭雨",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_rougutu",
+    "name": "柔骨兔",
+    "category": "敏攻",
+    "soul_form": "兽武魂",
+    "type": "敏攻系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "敏捷",
+      "魅惑",
+      "格斗"
+    ],
+    "traits": "极致柔韧、近身瞬移格斗与精神魅惑兼备，爆发力惊人。",
+    "description": "小舞与江楠楠的标志性武魂，近战腰弓与摔技极具破坏力，搭配瞬移、魅惑与无敌金身可越级缠斗强攻系魂师。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2"
+    ],
+    "notable_users": [
+      "小舞",
+      "江楠楠"
+    ],
+    "suggested_ring_styles": "腰弓、魅惑、瞬移、无敌金身、柔骨锁、爆杀八段摔",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_youminglingmao",
+    "name": "幽冥灵猫",
+    "category": "敏攻",
+    "soul_form": "兽武魂",
+    "type": "敏攻系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "暗",
+      "敏捷"
+    ],
+    "traits": "星罗帝国朱家传承武魂，速度与暗影爆发极强，可与邪眸白虎施展「幽冥白虎」武魂融合技。",
+    "description": "顶级潜行刺杀系兽武魂之一，攻速迅猛、身法鬼魅，擅长绕后切入与残影连击。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2"
+    ],
+    "notable_users": [
+      "朱竹清",
+      "朱露"
+    ],
+    "suggested_ring_styles": "幽冥突刺、幽冥百爪、幽冥斩、幽冥影分身、幽冥影相连",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_siyaomaoying",
+    "name": "四眼猫鹰",
+    "category": "敏攻",
+    "soul_form": "兽武魂",
+    "type": "敏攻系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "风",
+      "飞行",
+      "洞察"
+    ],
+    "traits": "极佳制空权与超远视距洞察，兼具高速扑杀爆发力。",
+    "description": "史莱克老院长弗兰德的武魂，高阶飞行兽武魂，夜视与弱点捕捉能力出众。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "弗兰德"
+    ],
+    "suggested_ring_styles": "鹰眼锁定、裂空利爪、翔空斩、猫鹰真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xiangchang",
+    "name": "香肠",
+    "category": "食物",
+    "soul_form": "器武魂",
+    "type": "食物系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "生命",
+      "增幅",
+      "复制"
+    ],
+    "traits": "先天满魂力的顶级食物系武魂，咒语虽怪诞但恢复、解毒、飞行、狂暴与镜像复制无所不能。",
+    "description": "奥斯卡凭此成为斗罗史上首位食物系封号斗罗与食神，其第六魂技镜像肠更打破了食物系无战力的铁律。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "奥斯卡"
+    ],
+    "suggested_ring_styles": "恢复大香肠、解毒小腊肠、极速飞行蘑菇肠、亢奋粉红肠、超越极限墨绿肠、照虎画猫镜像肠",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xuejia",
+    "name": "雪茄",
+    "category": "食物",
+    "soul_form": "器武魂",
+    "type": "食物系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "火",
+      "增幅",
+      "魂导适配"
+    ],
+    "traits": "可瞬间增幅魂力恢复、攻防与破甲穿透，极契合重火力魂导师续航。",
+    "description": "斗二史莱克七怪和菜头的食物系武魂，兼具魂力补给与属性强化，配合魂导炮台可形成恐怖火力压制。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "和菜头"
+    ],
+    "suggested_ring_styles": "恢复大雪茄、魂力增幅雪茄、专注破甲雪茄、狂暴雪茄",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_yaohu",
+    "name": "妖狐",
+    "category": "控制",
+    "soul_form": "兽武魂",
+    "type": "控制系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "精神",
+      "魅惑",
+      "幻境"
+    ],
+    "traits": "天生的精神魅惑与幻术控场大师，对意志不坚者极具压制力。",
+    "description": "武魂殿圣女胡列娜的武魂，擅长打乱敌方节奏、制造幻觉与精神震慑，并与邪月拥有武魂融合技「妖魅」。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "胡列娜"
+    ],
+    "suggested_ring_styles": "狐魅、迷心幻境、摄魂妖瞳、天狐真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_pohunqiang",
+    "name": "破魂枪",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "金",
+      "极致破甲"
+    ],
+    "traits": "单属性四宗族破之一族传承武魂，舍弃防御换取极致单体穿透与杀伐锐气。",
+    "description": "杨无敌凭破魂枪甚至能以魂斗罗之身硬撼普通封号斗罗，一往无前、专破一切护体罡气与防御魂技。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "杨无敌"
+    ],
+    "suggested_ring_styles": "震、透、穿、裂、破魂一击、人枪合一",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_dalixingxing",
+    "name": "大力猩猩",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "土",
+      "巨力"
+    ],
+    "traits": "单属性力之一族传承武魂，纯粹肉体力量与防御力在同阶鲜有敌手。",
+    "description": "泰坦、泰诺一脉的强攻兽武魂，越战越勇，配合重力与爆发魂技可一拳崩山。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "泰坦",
+      "泰隆"
+    ],
+    "suggested_ring_styles": "泰坦之锤、巨力狂化、重力践踏、金刚猩猩变",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_jianshiyu",
+    "name": "尖尾雨燕",
+    "category": "敏攻",
+    "soul_form": "兽武魂",
+    "type": "敏攻系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "风",
+      "极速"
+    ],
+    "traits": "单属性敏之一族传承武魂，将速度与侦查推至极致的纯敏攻武魂。",
+    "description": "白鹤与白沉香一脉的飞行武魂，攻击力偏弱但遁速堪称大陆第一梯队，战略情报价值极高。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "白鹤",
+      "白沉香"
+    ],
+    "suggested_ring_styles": "燕返疾影、流光掠空、风翼极速",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_banjiayu",
+    "name": "板甲巨犀",
+    "category": "防御",
+    "soul_form": "兽武魂",
+    "type": "防御系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "土",
+      "重甲"
+    ],
+    "traits": "单属性御之一族传承武魂，拥有铜墙铁壁般的物理与能量抗性。",
+    "description": "牛皋一脉的顶级防御兽武魂，同时兼具惊人的建筑与堡垒构筑天赋。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "牛皋"
+    ],
+    "suggested_ring_styles": "重甲壁垒、犀角冲锋、绝对防御、不动巨犀",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_zuanShilong",
+    "name": "钻石猛犸",
+    "category": "防御",
+    "soul_form": "兽武魂",
+    "type": "防御系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "土",
+      "冰",
+      "巨力"
+    ],
+    "traits": "象甲宗传承武魂，攻防兼备的巨兽形态，正面碾压能力极强。",
+    "description": "呼延震、呼延力一脉的下四宗强宗武魂，全身覆盖晶化铠甲，既能硬抗强攻又能发动地震践踏。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "呼延震",
+      "呼延力"
+    ],
+    "suggested_ring_styles": "象甲护体、重踏震岳、猛犸冲撞、钻石真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_huoyingshou",
+    "name": "火影 / 炽火烈鸟",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "火",
+      "抗拒"
+    ],
+    "traits": "炽火学院代表性火属性强攻/控制武魂，控火精细且爆发灼热。",
+    "description": "火舞一脉的火焰武魂，擅长以抗拒火环与火舞耀阳打断敌方突进并施加强力群体眩晕。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "火舞",
+      "火无双"
+    ],
+    "suggested_ring_styles": "抗拒火环、火环爆裂、火舞耀阳、烈焰焚天",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_bingfenghuang",
+    "name": "冰凤凰",
+    "category": "控制",
+    "soul_form": "兽武魂",
+    "type": "控制系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "冰",
+      "飞行"
+    ],
+    "traits": "天水学院水冰儿传承的高阶冰系兽武魂，具备大范围冰封控场与冰寒压制。",
+    "description": "拥有凤凰血脉的寒冰兽武魂，可施展大范围冰霜风暴，与雪舞可触发融合技「冰雪飘零」。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "水冰儿"
+    ],
+    "suggested_ring_styles": "冰封、冰环铠甲、抗拒冰环、冰雪飘零",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_fengxiao",
+    "name": "疾风双头狼",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "风",
+      "双属性协同"
+    ],
+    "traits": "神风学院风笑天变异武魂，兼具飞行速度与自创三十六连斩的恐怖爆发。",
+    "description": "由普通狼类良性变异而成的高阶风系兽武魂，双头协同令魂力输出与风元素亲和远超同阶。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "风笑天"
+    ],
+    "suggested_ring_styles": "风刃列阵、双狼附体、疾风魔狼连斩",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_tianshuangjian",
+    "name": "天霜剑",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "冰",
+      "剑意"
+    ],
+    "traits": "斗三舞长空所持高阶寒冰剑武魂，剑气凛冽刺骨，擅长以冰封节奏主导一对一决斗。",
+    "description": "清冷孤高的寒冰长剑，出剑自带冰霜轨迹与霜寒迟滞，攻守兼备。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "舞长空"
+    ],
+    "suggested_ring_styles": "霜痕、霜雾、冰天雪女剑、天霜斩",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xinglunbinglian",
+    "name": "星轮冰链",
+    "category": "控制",
+    "soul_form": "器武魂",
+    "type": "控制系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "冰",
+      "星辰"
+    ],
+    "traits": "斗三许小言武魂，夜间星光下拥有绝对控制判定「星轮锁链」，团战战略价值极高。",
+    "description": "由冰杖良性变异而来的星辰冰系武魂，夜间战力倍增，堪称团队核心控场王牌。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "许小言"
+    ],
+    "suggested_ring_styles": "星轮冰链、星光反馈、星辰锁链、绝对成立",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_guangyingbi",
+    "name": "光龙匕 / 影龙匕",
+    "category": "敏攻",
+    "soul_form": "器武魂",
+    "type": "敏攻系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "光",
+      "暗",
+      "时空"
+    ],
+    "traits": "斗三谢邂双生龙匕武魂，光暗交替出刃刁钻，后期可融合进化为时空之龙。",
+    "description": "兼具极速突袭与分身诡变的高阶敏攻器武魂，破隐一击威力惊人。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "谢邂"
+    ],
+    "suggested_ring_styles": "光龙刃、光龙风暴、影龙分身、时空穿梭",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xuanminggui",
+    "name": "玄冥龟甲盾",
+    "category": "防御",
+    "soul_form": "兽武魂",
+    "type": "防御系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "水",
+      "土",
+      "玄武血脉"
+    ],
+    "traits": "斗二徐三石传承武魂，防御力绝伦且自带置换控制，觉醒玄武血脉后可晋升黄金玄武。",
+    "description": "玄冥宗镇宗武魂，不仅能吸收海量冲击，更具备「玄冥置换」这类打破阵型的神技。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "徐三石"
+    ],
+    "suggested_ring_styles": "玄冥震、玄冥护体、玄冥置换、玄武之域",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_sanshengding",
+    "name": "三生镇魂鼎",
+    "category": "控制",
+    "soul_form": "器武魂",
+    "type": "控制系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "震荡",
+      "防御",
+      "精神"
+    ],
+    "traits": "斗二萧萧主武魂，三鼎分合可攻可守可镇魂，是极稀有的国之重器型控制武魂。",
+    "description": "兼具强控震荡与坚固防御的奇异器武魂，三鼎齐出可形成连环控制网。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "萧萧"
+    ],
+    "suggested_ring_styles": "鼎之震、鼎之荡、鼎之固、国之重器",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_jiufengxiao",
+    "name": "九凤来仪箫",
+    "category": "辅助",
+    "soul_form": "器武魂",
+    "type": "辅助系器武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "音律",
+      "减速",
+      "增幅"
+    ],
+    "traits": "斗二萧萧第二武魂，以箫音大范围迟缓敌军并增幅己方战意。",
+    "description": "稀有音律系辅助器武魂，覆盖范围广，与三生镇魂鼎双生配合相得益彰。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "萧萧"
+    ],
+    "suggested_ring_styles": "迟缓之音、凤鸣震魂、九凤齐鸣",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_dugubishe",
+    "name": "碧磷蛇",
+    "category": "控制",
+    "soul_form": "兽武魂",
+    "type": "控制系兽武魂",
+    "quality_grade": "B",
+    "quality_label": "高级武魂",
+    "attributes": [
+      "毒"
+    ],
+    "traits": "强力群体剧毒武魂，进化为碧磷蛇皇时可毒杀一城，但也易受自身剧毒反噬。",
+    "description": "独孤雁与独孤博一脉的毒系武魂，毒雾大范围压制力堪称团战噩梦。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "独孤雁",
+      "独孤博（进化前）"
+    ],
+    "suggested_ring_styles": "碧磷红毒、碧磷蓝毒、碧磷紫毒、美杜莎的凝望",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xiemoubaihu",
+    "name": "邪眸白虎",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "光",
+      "金刚",
+      "兽王"
+    ],
+    "traits": "星罗帝国皇室传承顶级强攻兽武魂，攻防一体、越战越猛，与幽冥灵猫可施展幽冥白虎。",
+    "description": "兽武魂中的王者之一，白虎护身障、白虎金刚变与白虎魔神变层层叠加，正面爆发力极其恐怖。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "戴沐白",
+      "戴钥衡",
+      "戴华斌"
+    ],
+    "suggested_ring_styles": "白虎护身障、白虎烈光波、白虎金刚变、白虎流星雨、白虎魔神变、白虎破灭杀",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_landianbawanglong",
+    "name": "蓝电霸王龙",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "雷电",
+      "龙族"
+    ],
+    "traits": "天下第一兽武魂美誉，每进阶一环龙化一处肢体，雷霆毁灭力傲视同阶；有进化为光明圣龙之潜质。",
+    "description": "上三宗蓝电霸王龙宗镇宗武魂，天生附带龙威与狂暴雷电，近战与范围雷击俱为大陆顶尖。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "玉元震",
+      "玉天恒",
+      "贝贝"
+    ],
+    "suggested_ring_styles": "雷霆龙爪、雷霆万钧、雷霆之怒、蓝电神龙疾、真龙九冠",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_qibaoliulita",
+    "name": "七宝琉璃塔",
+    "category": "辅助",
+    "soul_form": "器武魂",
+    "type": "辅助系器武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "光",
+      "全属性增幅"
+    ],
+    "traits": "天下第一辅助系器武魂，可同时增幅多名队友力、速、魂、防、攻、属性；原限七环，得绮罗郁金香可进化为九宝琉璃塔。",
+    "description": "上三宗七宝琉璃宗镇宗武魂，团队战力倍增器，七宝有名「一曰力、二曰速、三曰魂、四曰御、五曰攻、六曰增、七曰真身」。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2"
+    ],
+    "notable_users": [
+      "宁风致",
+      "宁荣荣",
+      "宁天"
+    ],
+    "suggested_ring_styles": "七宝有名·力/速/魂/御/攻/增、九宝真身、九宝无敌神光",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_qishajian",
+    "name": "七杀剑",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "金",
+      "极致杀伐剑意"
+    ],
+    "traits": "大陆攻击力最顶尖的剑类器武魂之一，一剑出而万剑臣服，凌厉无匹。",
+    "description": "剑斗罗尘心传承武魂，九十六级便能以无双剑意硬撼群雄，重攻击轻防御，剑势愈战愈烈。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "尘心"
+    ],
+    "suggested_ring_styles": "长剑出锋、灵剑守护、剑翼如飞、剑气纵横、威震四方、万剑归宗、七杀真身、移山填海、神魔两斩",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_gulong",
+    "name": "骨龙",
+    "category": "防御",
+    "soul_form": "兽武魂",
+    "type": "防御系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "空间",
+      "暗",
+      "龙族"
+    ],
+    "traits": "七宝琉璃宗护宗斗罗古榕的诡异顶级兽武魂，集超强防御与空间穿梭于一身。",
+    "description": "诡谲莫测的骨龙武魂，可开辟空间通道与骨化防御，被称为天下第一诡异防御系封号斗罗武魂。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "古榕"
+    ],
+    "suggested_ring_styles": "骨化神龙、空间穿梭、骨刺风暴、斗转星移",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xiehuofenghuang",
+    "name": "邪火凤凰",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "火",
+      "凤凰"
+    ],
+    "traits": "草鸡良性变异而来的顶级火焰兽武魂，火焰炽烈霸道但前期受邪火反噬；服鸡冠凤凰葵可净化为火凤凰乃至十首火凤凰。",
+    "description": "史莱克七怪马红俊与斗二马小桃一脉的顶级火系武魂，兼具制空与毁灭性火海爆发。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2"
+    ],
+    "notable_users": [
+      "马红俊",
+      "马小桃"
+    ],
+    "suggested_ring_styles": "凤凰火线、浴火凤凰、凤翼天翔、凤凰啸天击、凤凰流星雨、凤凰穿云击、七首火凤凰",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_bilinshehuang",
+    "name": "碧磷蛇皇",
+    "category": "控制",
+    "soul_form": "兽武魂",
+    "type": "控制系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "极致剧毒",
+      "石化"
+    ],
+    "traits": "碧磷蛇进化形态，大陆第一群攻毒系武魂，毒阵一开可令千军万马瞬间丧命。",
+    "description": "毒斗罗独孤博武魂，单挑虽不算最强但团战清场与战略威慑力极高，并具备美杜莎石化凝望。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "独孤博"
+    ],
+    "suggested_ring_styles": "碧磷毒阵、碧磷神光、美杜莎的凝望、时光凝固、碧磷蛇皇真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_qirongtongtianju",
+    "name": "奇茸通天菊",
+    "category": "强攻",
+    "soul_form": "植物武魂",
+    "type": "强攻系植物武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "金",
+      "仙草锐气"
+    ],
+    "traits": "稀有的仙品植物系强攻武魂，每一片金菊花瓣皆如绝世飞刀般锋利无比。",
+    "description": "武魂殿菊斗罗月关武魂，兼具远程漫天花雨与近身金刚体魄，与鬼魅可发动「两极静止领域」。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "月关"
+    ],
+    "suggested_ring_styles": "寒英之聚、金蕊泛流霞、气息孚众、飓风接天、花落人断肠、菊花残满地伤",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_guimei",
+    "name": "鬼魅",
+    "category": "敏攻",
+    "soul_form": "特殊武魂",
+    "type": "敏攻系特殊武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "暗",
+      "鬼影",
+      "免疫物理"
+    ],
+    "traits": "由特殊执念异变而成的诡异鬼系武魂，可化虚避实、免疫大部分纯粹物理伤害。",
+    "description": "武魂殿鬼斗罗武魂，行踪鬼魅难测，擅长阴影偷袭与精神恐吓，与月关配合可封锁时空。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "鬼魅"
+    ],
+    "suggested_ring_styles": "鬼影重重、鬼魅魍魉、暗影缠身、地狱魑魅、无限鬼影吞噬",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_jiuxinhaitang",
+    "name": "九心海棠",
+    "category": "治疗",
+    "soul_form": "植物武魂",
+    "type": "治疗系植物武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "生命",
+      "奇迹治愈"
+    ],
+    "traits": "斗罗大陆最强群体治疗武魂，一脉单传，无论第几魂技皆为范围群体治愈，号称只要还有一口气便能救回。",
+    "description": "叶泠泠家族传承的绝世辅助武魂，每增加一环便大幅增强治疗量与解毒净化的绝对优先级。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "叶泠泠"
+    ],
+    "suggested_ring_styles": "海棠花开、生命绽放、百毒不侵、生生不息、九心海棠真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_sanzujinchan",
+    "name": "三足金蟾",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "金",
+      "金属操控"
+    ],
+    "traits": "日月帝国明德堂堂主镜红尘家族传承武魂，天生亲和各类稀有金属，是魂导师的绝配顶级武魂。",
+    "description": "笑红尘凭此可凌空同时操控上百门魂导炮并吞噬金属强化自身，极具魂导时代统治力。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "镜红尘",
+      "笑红尘",
+      "梦红尘（朱晴冰蟾）"
+    ],
+    "suggested_ring_styles": "金属掌控、金蟾吞日、万炮齐鸣、金蟾真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_taotieshenniu",
+    "name": "饕餮神牛",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "土",
+      "吞噬",
+      "神兽血脉"
+    ],
+    "traits": "史莱克海神阁宿老玄子传承武魂，防御与狂暴冲锋堪称一绝，蕴含古老饕餮吞噬血脉。",
+    "description": "顶级强攻防御双修兽武魂，肉身强横无匹，正面硬撼封号斗罗毫不逊色。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "玄子"
+    ],
+    "suggested_ring_styles": "饕餮神光、神牛践踏、吞天噬地、饕餮真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_lingmou",
+    "name": "灵眸",
+    "category": "精神",
+    "soul_form": "本体武魂",
+    "type": "精神系本体武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "精神",
+      "命运",
+      "洞察"
+    ],
+    "traits": "稀有头部本体武魂，主修精神力与灵魂冲击；随修为提升可完成二次觉醒乃至进化为命运之眼。",
+    "description": "斗二主角霍雨浩第一武魂，早期虽攻击手段少，但精神探测共享、灵魂冲击与模拟使其成为战场绝对大脑。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "霍雨浩"
+    ],
+    "suggested_ring_styles": "精神探测、精神共享、精神干扰、灵魂冲击、模拟、精神混乱、灵魂剥夺、命运之眼",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_guangmingnvshendie",
+    "name": "光明女神蝶",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "光",
+      "飞行",
+      "绝美"
+    ],
+    "traits": "世间最美丽的顶级光明兽武魂，兼具飞行机动、光明净化与华丽爆裂输出，后期可蜕变为光明龙神蝶。",
+    "description": "王冬儿（唐舞桐）第一武魂，对邪魂师与黑暗属性具备极强克制，可与灵眸达成 100% 契合。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "王冬儿",
+      "唐舞桐"
+    ],
+    "suggested_ring_styles": "翅翼铡刀、蝶神之光、蝶神斩、六芒星阵、光神附体",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_xingchenjian",
+    "name": "星神剑",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "星辰",
+      "剑意"
+    ],
+    "traits": "斗三叶星澜武魂，引动漫天星辰之力凝聚无瑕剑芒，极致锋锐且越战剑意越盛。",
+    "description": "星神剑兼具极致穿透与范围星落打击，是斗三时代最耀眼的顶级剑类武魂之一。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "叶星澜"
+    ],
+    "suggested_ring_styles": "星神剑光、剑星落、星神陨、星神守护",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_taijianjuyuan",
+    "name": "泰坦巨猿",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "土",
+      "重力",
+      "森林之王"
+    ],
+    "traits": "斗三原恩夜辉双生武魂之一，继承森林之王泰坦巨猿的恐怖肉身力量与重力操控。",
+    "description": "纯粹力量与重力压制的巅峰兽武魂，一拳崩山裂地，与堕落天使同体时需调和光暗冲突。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "原恩夜辉",
+      "原恩天宕"
+    ],
+    "suggested_ring_styles": "泰坦之拳、重力控制、泰坦苍穹破、金刚泰坦",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_shenshengtianshi",
+    "name": "神圣天使",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "光",
+      "神圣",
+      "飞行"
+    ],
+    "traits": "斗三乐正宇家族传承的神圣光系顶级武魂，克制邪恶与黑暗，自带审判光翼。",
+    "description": "虽略逊于六翼天使神级武魂，但仍属大陆最顶尖的光明强攻武魂之一。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "乐正宇",
+      "乐正恩"
+    ],
+    "suggested_ring_styles": "圣剑斩、审判之光、天使降临、圣光净化",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_qiyuantianshi",
+    "name": "祈愿天使",
+    "category": "治疗",
+    "soul_form": "特殊武魂",
+    "type": "治疗系特殊武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "光",
+      "生命",
+      "净化"
+    ],
+    "traits": "斗三圣灵斗罗雅莉武魂，拥有无与伦比的群体治愈、净邪与起死回生级祈愿圣光。",
+    "description": "斗三时代大陆第一治疗系武魂，圣光普照下不仅能瞬间抚平重伤，更能净化深渊与邪魂侵蚀。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "雅莉"
+    ],
+    "suggested_ring_styles": "祈愿圣光、天使赞歌、生命礼赞、圣灵庇佑",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_panlonggun",
+    "name": "盘龙棍",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "金",
+      "龙威",
+      "重击"
+    ],
+    "traits": "传灵塔千古家族代代相传的顶级器武魂，棍势沉重如山且附带盘龙镇压之力。",
+    "description": "千古东风、千古丈廷所持重兵武魂，擅长大开大合的暴力压制与能量吸收反击。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "千古东风",
+      "千古丈廷"
+    ],
+    "suggested_ring_styles": "盘龙横扫、擎天棍影、龙哮破军、盘龙真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_qingtianqiang",
+    "name": "擎天枪",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "A",
+    "quality_label": "顶级武魂",
+    "attributes": [
+      "金",
+      "枪意",
+      "破空"
+    ],
+    "traits": "斗三史莱克海神阁主擎天斗罗云冥的绝世枪类武魂，枪意如天柱倾覆，纵横当代无敌手。",
+    "description": "云冥凭此武魂与自创准神枪法傲视斗罗联邦，一枪定乾坤。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "云冥"
+    ],
+    "suggested_ring_styles": "擎天一击、枪挑星河、破穹灭神、擎天真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_haotianchui",
+    "name": "昊天锤",
+    "category": "强攻",
+    "soul_form": "器武魂",
+    "type": "强攻系器武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "金",
+      "极致力量",
+      "破防"
+    ],
+    "traits": "天下第一强攻系器武魂，天生重量惊人、霸道绝伦，配合乱披风锤法、大须弥锤与炸环可越级弑神。",
+    "description": "上三宗之首昊天宗镇宗武魂，唐昊、唐三、唐晨代代以此威震大陆，是纯粹力量与爆发的代名词。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "唐晨",
+      "唐昊",
+      "唐三",
+      "唐舞桐"
+    ],
+    "suggested_ring_styles": "泰坦苍穹破、千钧迭浪、大地之力、震天撼地、乱披风之舞、大须弥锤",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_lanyinhuang",
+    "name": "蓝银皇",
+    "category": "控制",
+    "soul_form": "植物武魂",
+    "type": "控制系植物武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "木",
+      "生命",
+      "植物帝王"
+    ],
+    "traits": "一切蓝银草与植物系武魂的皇者，自带蓝银领域与超强再生自愈力，二次觉醒后可统御万木。",
+    "description": "十万年蓝银皇阿银血脉传承，摆脱废武魂桎梏后展现出无与伦比的控制、生命恢复与霸王枪穿透力。",
+    "era_tags": [
+      "douluo_1",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "阿银",
+      "唐三",
+      "唐舞麟"
+    ],
+    "suggested_ring_styles": "蓝银囚笼、蓝银霸王枪、蓝银皇真身、蓝银邪魔镜之灭、蓝银天青龙之魂、蓝银领域",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_siwangzhuhuang",
+    "name": "死亡蛛皇",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "极致剧毒",
+      "暗",
+      "蛛皇"
+    ],
+    "traits": "比比东第一武魂，集恐怖肉身强度、腐蚀剧毒与精神震慑于一身的超级兽武魂。",
+    "description": "武魂殿教皇比比东双生超级武魂之一，剧毒无孔不入，蛛腿斩击削铁如泥。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "比比东"
+    ],
+    "suggested_ring_styles": "死亡蛛网束缚、剧毒护甲、蛛皇分身、荆棘蛛铠、永恒之创、空间撕裂之深渊斩",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_shihunzhuhuang",
+    "name": "噬魂蛛皇",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "暗",
+      "吞噬",
+      "免疫物理"
+    ],
+    "traits": "比比东第二武魂，专为吞噬能量与灵魂而生，阴毒诡异且具极强续航能力。",
+    "description": "可吞噬敌人魂力与生命精气反哺自身，与死亡蛛皇构成斗一最令人胆寒的双生配置。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "比比东"
+    ],
+    "suggested_ring_styles": "半月斩、噬魂蛛网、空间吞噬、不死之身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_bingbidihuangxie",
+    "name": "冰碧帝皇蝎",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "极致之冰",
+      "毒",
+      "极北霸主"
+    ],
+    "traits": "拥有绝对压制一切普通冰火的「极致之冰」属性，同阶几乎无敌，但 30–70 级修炼速度受极致属性拖累。",
+    "description": "极北三大天王之二冰帝献祭为霍雨浩铸就的超级武魂，兼具极致零度冰封与帝皇之螯破甲威力。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "霍雨浩"
+    ],
+    "suggested_ring_styles": "冰帝之螯、冰皇护体、冰帝之怒、永冻之域、冰皇之怒、雪舞极冰域",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_guangmingshenglong",
+    "name": "光明圣龙",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "极致光明",
+      "神圣龙族"
+    ],
+    "traits": "蓝电霸王龙终极良性进化形态，史莱克海神阁主穆恩的镇院超级武魂，自带君临天下威势。",
+    "description": "神圣龙威笼罩天地，兼具极致光明净化与真龙近战摧毁力，是邪魂师天生的死敌。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "穆恩",
+      "贝贝（进化后）"
+    ],
+    "suggested_ring_styles": "龙皇破邪裂、光明龙息、君临天下、光明圣龙真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_heianshenglong",
+    "name": "黑暗圣龙",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "极致黑暗",
+      "龙族"
+    ],
+    "traits": "龙皇斗罗龙逍遥的超级黑暗龙武魂，与光明圣龙分庭抗礼，暗黑龙威足以令天地失色。",
+    "description": "虽属黑暗属性却并非邪武魂，龙威浩荡、吞噬光线与魂力，战力屹立斗二人类巅峰。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "龙逍遥"
+    ],
+    "suggested_ring_styles": "黑暗龙息、暗影龙爪、黑龙灭世、黑暗圣龙真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_huangjinlong",
+    "name": "黄金龙",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "极致力量",
+      "光",
+      "命运"
+    ],
+    "traits": "帝皇瑞兽三眼金猊化形王秋儿所持超级武魂，纯力量与气血强度甚至压过普通昊天锤。",
+    "description": "每一击皆蕴含神兽血脉之威与黄金龙枪雏形，单论肉身搏杀同阶罕有敌手。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "王秋儿"
+    ],
+    "suggested_ring_styles": "黄金龙体、黄金龙吼、黄金龙震爆、黄金龙枪",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_zihuangmietainlong",
+    "name": "紫煌灭天龙",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "极致毁灭",
+      "紫炎",
+      "龙族"
+    ],
+    "traits": "日月帝国皇室顶级传承超级武魂，蕴含霸道毁灭紫火与亚龙神威压。",
+    "description": "徐天然一脉传承武魂，毁灭气息浓烈，焚烧魂力与魂导护罩能力极为出众。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "徐天然"
+    ],
+    "suggested_ring_styles": "紫煌龙炎、灭天龙爪、毁灭龙息、紫煌真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_bentisoul_gold",
+    "name": "本体武魂（黄金级二次觉醒）",
+    "category": "强攻",
+    "soul_form": "本体武魂",
+    "type": "强攻系本体武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "肉身",
+      "全能觉醒"
+    ],
+    "traits": "以自身器官（躯干、大脑、手臂、心脏等）为武魂，一旦触发白银乃至黄金级二次觉醒便跃居超级武魂之列。",
+    "description": "本体宗核心传承，极度依赖武魂二次觉醒，觉醒后对自身潜能的挖掘远胜寻常外物武魂。",
+    "era_tags": [
+      "douluo_2",
+      "douluo_3"
+    ],
+    "notable_users": [
+      "毒不死",
+      "牧野",
+      "阿如恒"
+    ],
+    "suggested_ring_styles": "本体霸体、黄金觉醒、气血爆发、本体真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_duoluotianshi",
+    "name": "堕落天使",
+    "category": "强攻",
+    "soul_form": "兽武魂",
+    "type": "强攻系兽武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "暗",
+      "堕落",
+      "毁灭"
+    ],
+    "traits": "原恩家族代代背负的暗黑超级武魂，攻击诡异狠辣、自带暗影羽翼与侵蚀黑炎。",
+    "description": "威力极强但易诱发心智暴戾，若能克服心魔掌控堕落之力，其爆发力堪称顶级强攻噩梦。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "原恩夜辉"
+    ],
+    "suggested_ring_styles": "堕落黑炎、暗影天幕、天使堕落斩、堕落真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_yuansushizhe",
+    "name": "元素使（全元素掌控）",
+    "category": "控制",
+    "soul_form": "元素武魂",
+    "type": "控制系元素武魂",
+    "quality_grade": "S",
+    "quality_label": "超级武魂",
+    "attributes": [
+      "水",
+      "火",
+      "土",
+      "风",
+      "光",
+      "暗",
+      "空间"
+    ],
+    "traits": "稀有全元素亲和超级武魂，可自由调动与融合多种自然元素，化腐朽为神奇。",
+    "description": "古月初期在人类社会展现的武魂表象，元素组合千变万化，控场与爆发无懈可击。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "古月"
+    ],
+    "suggested_ring_styles": "元素潮汐、冰火交融、空间折跃、元素风暴",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_liuyitianshi",
+    "name": "六翼天使",
+    "category": "强攻",
+    "soul_form": "神级武魂",
+    "type": "强攻系神级武魂",
+    "quality_grade": "SS",
+    "quality_label": "神级武魂",
+    "attributes": [
+      "极致神圣",
+      "太阳真火",
+      "神赐"
+    ],
+    "traits": "天使之神血脉传承的神级武魂，觉醒必为先天满魂力二十级，自带天使领域与压制一切邪祟的神圣之火。",
+    "description": "武魂殿千家历代大供奉与圣女传承的至高神级武魂，单论武魂品质在斗一稳居大陆之巅。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "千道流",
+      "千仞雪"
+    ],
+    "suggested_ring_styles": "天使突击、太阳圣剑、天使降临、天使咆哮、神圣之剑、天使领域、天使真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_haishen_trident",
+    "name": "海神武魂 / 瀚海神戟",
+    "category": "强攻",
+    "soul_form": "神级武魂",
+    "type": "强攻系神级武魂",
+    "quality_grade": "SS",
+    "quality_label": "神级武魂",
+    "attributes": [
+      "水",
+      "海神神力",
+      "神赐"
+    ],
+    "traits": "与大海及海神传承共鸣的神级武魂，在大海环境中几乎立于不败之地。",
+    "description": "海神岛大祭司波赛西所持神级武魂，一举一动可引动汪洋海啸与海洋神威。",
+    "era_tags": [
+      "douluo_1"
+    ],
+    "notable_users": [
+      "波赛西"
+    ],
+    "suggested_ring_styles": "瀚海狂涛、海神之光、沧海领域、海神真身",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_jinlongwang",
+    "name": "金龙王血脉（无魂环气血）",
+    "category": "强攻",
+    "soul_form": "血脉武魂",
+    "type": "强攻系血脉武魂",
+    "quality_grade": "SS",
+    "quality_label": "神级武魂",
+    "attributes": [
+      "极致力量",
+      "破灭",
+      "气血"
+    ],
+    "traits": "龙神分身金龙王的至高神兽血脉，自带十八道封印，不依赖常规魂环，每破一道封印便获惊世气血魂技。",
+    "description": "唐舞麟体内的神级血脉力量，肉身防御、气血恢复与黄金龙爪/龙枪破坏力冠绝诸天。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "唐舞麟"
+    ],
+    "suggested_ring_styles": "黄金龙体、黄金龙爪、黄金龙恐爪、黄金龙吼、君临天下、金龙狂暴领域",
+    "ringless_default": true
+  },
+  {
+    "id": "ms_yinlongwang",
+    "name": "银龙王 / 白银龙枪",
+    "category": "控制",
+    "soul_form": "神级武魂",
+    "type": "控制系神级武魂",
+    "quality_grade": "SS",
+    "quality_label": "神级武魂",
+    "attributes": [
+      "全元素",
+      "空间",
+      "神兽共主"
+    ],
+    "traits": "龙神分身银龙王本体与超神器白银龙枪，执掌斗罗星一切元素法则与空间权柄。",
+    "description": "魂兽共主古月娜的至高本源武魂，元素亲和与空间掌控达到位面之巅。",
+    "era_tags": [
+      "douluo_3"
+    ],
+    "notable_users": [
+      "古月娜"
+    ],
+    "suggested_ring_styles": "元素剥离、空间禁锢、龙神变、白银龙枪破界",
+    "ringless_default": false
+  },
+  {
+    "id": "ms_siling_electrolux",
+    "name": "死灵圣法神（亡灵半位面）",
+    "category": "控制",
+    "soul_form": "神识武魂",
+    "type": "控制系神识武魂",
+    "quality_grade": "SS",
+    "quality_label": "神级武魂",
+    "attributes": [
+      "亡灵",
+      "光明净化",
+      "异界神识"
+    ],
+    "traits": "异界死灵圣法神伊莱克斯所铸第三特殊武魂，无须传统魂环，可召唤亡灵军团并开启亡灵半位面。",
+    "description": "霍雨浩因奇遇获得的无魂环神级特殊武魂，兼融亡灵魔法与光明净化双极。",
+    "era_tags": [
+      "douluo_2"
+    ],
+    "notable_users": [
+      "霍雨浩",
+      "伊莱克斯"
+    ],
+    "suggested_ring_styles": "亡灵之门、灵魂净化、亡灵天灾、神降术",
+    "ringless_default": true
+  }
+]

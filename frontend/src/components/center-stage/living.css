@@ -1,0 +1,62 @@
+.living fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.living nav,
+.living .folio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 9px 0;
+}
+.living nav {
+  border-bottom: 1px solid var(--line);
+}
+.living .week {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+}
+.living label {
+  font-size: 13px;
+  display: grid;
+  gap: 5px;
+}
+.living .week select {
+  width: 100%;
+  padding: 6px 2px;
+}
+.living .primary {
+  background: var(--jade);
+  color: var(--paper);
+}
+.living article {
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.living article b {
+  color: var(--jade);
+}
+.living input,
+.living textarea {
+  max-width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 6px;
+}
+.living article button {
+  margin: 4px 5px 0 0;
+}
+
+.living label.rule {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}

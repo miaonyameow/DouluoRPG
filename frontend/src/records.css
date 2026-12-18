@@ -1,0 +1,70 @@
+/* The same ledger is used on the character sheet and in companion books. */
+.folio,.companion-folio,.records,.portrait-editor {
+  --subtle:rgb(var(--px-muted)); --rule:1px solid var(--line);
+  font-size:clamp(14px, calc(13px * var(--px-ui-scale)), 20px); line-height:1.65; overflow-wrap:anywhere;
+}
+.folio {overflow-y:auto; padding:16px clamp(16px,4vw,32px) 18px}
+.folio-person,.panel-choice,.portrait-editor {display:flex;align-items:center;gap:16px}
+.folio-person>div:nth-child(2) {flex:1;min-width:0}
+.folio-person h3 {font-size:22px}
+.folio-person p,.panel-choice,.folio-bio dt {font-size:13px;color:var(--subtle)}
+.folio-person p.text-px-danger {color:rgb(var(--px-danger))}
+.folio-person button {flex:none}
+.medallion {width:64px;flex:none;border-radius:50%;overflow:hidden;outline:1px solid var(--gold);outline-offset:3px}
+.medallion svg {width:100%}
+.portrait-editor {padding:12px}
+.portrait-editor .medallion {width:100px}
+.portrait-editor [role=group] {display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.portrait-editor button {display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid transparent;border-radius:4px;font-size:13px}
+.portrait-editor button:hover {background:var(--tint)}
+.portrait-editor button[aria-pressed=true] {color:var(--accent);background:var(--note);border-color:var(--gold)}
+.portrait-editor i {width:14px;height:14px;border-radius:50%;border-bottom:5px solid}
+.folio-bio {margin-top:16px}
+.folio-bio summary {width:fit-content;color:var(--accent);cursor:pointer}
+.folio-bio dl>div {display:grid;grid-template-columns:5em auto;padding-top:8px;white-space:pre-wrap}
+.folio-rank,.panel-choice {border-top:var(--rule);margin-top:16px;padding-top:14px}
+.panel-choice {justify-content:space-between}
+.panel-choice select {max-width:65%}
+.folio-rank {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.folio-rank>div:first-child {grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.folio-rank span {font-size:13px}
+.folio-rank strong,.companion-folio>strong {font:700 16px var(--serif);color:var(--accent)}
+.folio-rank>div:nth-child(2):last-child {grid-column:1/-1}
+
+.records {border-top:var(--rule);margin-top:12px;padding-top:6px}
+.records h4 {font-size:16px;color:var(--accent);margin:4px 0}
+.record-line {display:flex;gap:10px;align-items:center;min-height:40px;padding:2px 0;list-style:none}
+.records>:not(:first-child):is(details,.record-line) {border-top:1px dashed var(--line)}
+.record-line small {margin-left:auto;text-align:right;flex:none;max-width:48%}
+.records small {color:var(--subtle);font-size:13px;font-variant-numeric:tabular-nums}
+.record-line::-webkit-details-marker {display:none}
+.record-line::after {content:"";width:7px;height:7px;flex:none;margin:0 6px}
+summary.record-line {cursor:pointer}
+summary.record-line::after {border:solid var(--accent);border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .18s}
+summary.record-line:hover,details[open]>summary.record-line {color:var(--accent)}
+details[open]>summary.record-line::after {transform:rotate(225deg)}
+.record-text {background:var(--note);padding:9px 13px;margin-bottom:8px;line-height:1.85;white-space:pre-wrap;border-radius:4px}
+.slot-name {font:600 13px var(--serif);color:var(--accent);flex:none;width:36px;text-align:center;border-block:var(--rule);padding-block:4px}
+.ring-seal {width:36px;height:36px;flex:none;color:var(--accent)}
+.ring-seal text {font:600 13px Georgia,serif;fill:rgb(var(--px-text))}
+.ring-seal[data-hue=auto] circle {stroke-dasharray:3 3}
+.ring-seal[data-hue=white] {color:#a3a39a}
+.ring-seal[data-hue=yellow] {color:#cb972d}
+.ring-seal[data-hue=purple] {color:#9773b2}
+.ring-seal[data-hue=black] {color:#433e40}
+.ring-seal[data-hue=red] {color:#c25c48}
+.ring-seal[data-hue=gold] {color:#bf8416}
+.ring-seal[data-hue=gold] circle+circle {stroke-width:2;stroke-dasharray:3 1}
+[data-theme=dark] .ring-seal[data-hue=black] circle {stroke:#a49c96;fill:#171615;fill-opacity:.92}
+[data-theme=dark] .ring-seal[data-hue=black] text {fill:#f7f0dc}
+@media(max-width:520px) {
+  .medallion {width:51px}
+  .record-line {min-height:44px}
+  .folio-person {gap:10px}
+  .folio-person h3 {font-size:18px}
+  .folio-person p {font-size:12px}
+  .record-line {gap:6px}
+  .record-line small {font-size:12px;max-width:41%}
+  .portrait-editor {flex-direction:column;padding:6px}
+  .portrait-editor [role=group] {justify-content:center}
+}
