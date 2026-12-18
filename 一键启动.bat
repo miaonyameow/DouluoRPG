@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title Douluo Pixel AI RPG v0.3.19
+title Douluo AI RPG v0.3.19
 
 cd /d "%~dp0"
 

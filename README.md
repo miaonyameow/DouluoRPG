@@ -1,4 +1,4 @@
-# 斗罗手记 · DouluoPixelRPG
+# 斗罗手记 · DouluoRPG
 
 一款在本机浏览器运行的中文 AI 文字角色扮演游戏。你可以设计自己的魂师，在三个时代中选择开局，安排一周的修炼生活，或用一句自由行动改变一段故事。关键判定由程序掷骰，模型依据结果续写剧情。
 
@@ -6,7 +6,7 @@
 
 ## 在 Windows 上游玩
 
-1. 在 [Releases](../../releases/latest) 的 Assets 中下载 `DouluoPixelRPG-v0.3.19-core-win.zip`。GitHub 自动生成的 Source code 压缩包需要自行构建前端。
+1. 在 [Releases](https://github.com/miaonyameow/DouluoRPG/releases/latest) 的 Assets 中下载 `DouluoRPG-v0.3.19-core-win.zip`。GitHub 自动生成的 Source code 压缩包需要自行构建前端。
 2. 安装 Python 3.10 或更高版本，确保在命令行能运行 `python` 或 `py -3`。
 3. 将压缩包完整解压到新的可写目录，双击 `一键启动.bat`。首次启动需要联网安装 Python 依赖。游戏页面会在浏览器打开，游玩时请保留终端窗口。
 4. 可先体验试玩序章。正式剧情需要在「设置 → 模型」配置 OpenAI 兼容服务的地址、模型及自己的 API Key。模型服务可能收费。

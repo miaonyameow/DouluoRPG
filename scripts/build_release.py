@@ -9,7 +9,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VERSION = "v" + json.loads((PROJECT_ROOT / "frontend/package.json").read_text(encoding="utf-8"))["version"]
-RELEASE_NAME = f"DouluoPixelRPG-{VERSION}-core-win"
+RELEASE_NAME = f"DouluoRPG-{VERSION}-core-win"
 RELEASE_DIR = PROJECT_ROOT / "release"
 STAGE_DIR = RELEASE_DIR / RELEASE_NAME
 ZIP_PATH = RELEASE_DIR / f"{RELEASE_NAME}.zip"
@@ -27,7 +27,7 @@ README_CONTENT = f"""# 斗罗手记 AI 跑团（{VERSION} Release）
 
 ## 快速开始（一键启动）
 1. 确保本机已安装 **Python 3.10 或更高版本**（无需安装 Node.js）。
-2. 解压本压缩包到任意无特殊符号的路径（例如 `D:\\DouluoPixelRPG`）。
+2. 解压本压缩包到任意无特殊符号的路径（例如 `D:\\DouluoRPG`）。
 3. 双击根目录下的 **`一键启动.bat`**：
    - 首次运行会自动创建本地虚拟环境并安装所需依赖（支持自动切换清华镜像源）。
    - 服务就绪后会自动在默认浏览器打开游戏页面（默认 `http://127.0.0.1:8000`，端口冲突时自动顺延）。

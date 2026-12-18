@@ -21,7 +21,7 @@ from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = json.loads((ROOT / "frontend/package.json").read_text(encoding="utf-8"))["version"]
-ZIP = ROOT / "release" / f"DouluoPixelRPG-v{VERSION}-core-win.zip"
+ZIP = ROOT / "release" / f"DouluoRPG-v{VERSION}-core-win.zip"
 MODS = []
 TOTAL = 1000
 calls = Counter()

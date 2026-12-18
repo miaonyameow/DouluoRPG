@@ -1,7 +1,7 @@
 [project]
-name = "douluo-pixel-rpg-backend"
+name = "douluo-rpg-backend"
 version = "0.3.19"
-description = "Backend service for Douluo Pixel AI RPG"
+description = "Backend service for Douluo AI RPG"
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115.0",

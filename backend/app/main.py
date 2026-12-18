@@ -44,7 +44,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="Douluo Pixel AI RPG API",
+    title="Douluo AI RPG API",
     version=__version__,
     lifespan=lifespan,
 )
