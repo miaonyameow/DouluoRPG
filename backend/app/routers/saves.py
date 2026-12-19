@@ -143,6 +143,10 @@ def create_save(payload: SaveCreateRequest) -> SaveResponse:
     if mod_errors:
         raise HTTPException(status_code=400, detail="；".join(mod_errors))
 
+    for key in enabled_mods:
+        addon = get_mod(key)
+        if addon and addon.manifest.era_scope and payload.era not in addon.manifest.era_scope:
+            raise HTTPException(409, f"{key} 不适用当前时代")
     resolved_start_year = payload.start_year or extract_year_from_date(payload.current_date, payload.era)
 
     char = payload.character.model_copy(deep=True)

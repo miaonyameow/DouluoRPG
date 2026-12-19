@@ -1,0 +1,40 @@
+.extension-shelf {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 12px;
+  border: 1px dashed var(--px-border, currentColor);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.extension-shelf div {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.28rem 0;
+}
+.extension-shelf summary {
+  cursor: pointer;
+  padding: 0.3rem 0;
+}
+.extension-shelf button {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.extension-shelf .install {
+  background: #28594f;
+  color: #fff;
+  border-color: #28594f;
+}
+.extension-shelf button:hover {
+  box-shadow: 0 0 0 1px currentColor;
+}
+.extension-shelf [role="alert"] {
+  color: #bb553c;
+  margin: 0.4rem 0;
+}
+.extension-shelf details div {
+  border-top: 1px solid #8885;
+}

@@ -54,13 +54,19 @@ class DouluoBindingConfig(BaseModel):
 
 
 class ModManifest(BaseModel):
+    options: dict[str,Any] = Field(default_factory=dict)
+    revision: str = ""
+    ui: bool = False
+    css: bool = False
+    kind: str = "content"
+    requires: dict[str, str] = Field(default_factory=dict)
     id: str = Field(..., min_length=1, max_length=64)
     name: str = Field(..., min_length=1, max_length=100)
     short_name: str = Field(default="", max_length=24)
     version: str = "1.0.0"
     state_version: int = Field(default=1, ge=1)
     capabilities: list[str] = Field(default_factory=list)
-    author: str = "官方内置"
+    author: str = "未署名"
     category: str = "power_system"
     category_label: str = "力量体系"
     era_scope: list[str] = Field(default_factory=list)

@@ -73,12 +73,17 @@ export function eraActions(draft: CharacterDraft) {
 
   const toggleModSelection = (mod: ModManifest) => {
     setModNotice(null);
+    setPendingSoftMod(null);
     const already = selectedMods.includes(mod.id);
     if (already) {
+      const user = availableMods.find(m=>selectedMods.includes(m.id) && m.requires?.[mod.id]);
+      if(user) return setModNotice("请先取消依赖此项的「"+user.name+"」");
       setSelectedMods((prev) => prev.filter((id) => id !== mod.id));
       return;
     }
-    const hardConflict = mod.conflicts_with.find((cid) => selectedMods.includes(cid));
+    const missing = Object.keys(mod.requires??{}).find(id=>!selectedMods.includes(id));
+    if(missing) return setModNotice("请先选择前置 MOD · "+missing);
+    const hardConflict = selectedMods.find(id=>mod.conflicts_with.includes(id)||availableMods.find(m=>m.id===id)?.conflicts_with.includes(mod.id));
     if (hardConflict) {
       const otherName = availableMods.find((m) => m.id === hardConflict)?.name ?? hardConflict;
       setModNotice(`⛔ MOD「${mod.name}」与已选的「${otherName}」存在严格互斥冲突，请先取消后者。`);

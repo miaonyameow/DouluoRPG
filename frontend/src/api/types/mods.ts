@@ -11,6 +11,12 @@ export interface DouluoBindingConfig {
 }
 
 export interface ModManifest {
+  options?: { rules?:import("../../mods/RulesPanel").RuleSet; souls?:import("./character.ts").MartialSoul[]; origins?:Record<string,string>[] };
+  ui?: boolean;
+  css?: boolean;
+  revision?: string;
+  kind?: string;
+  requires?: Record<string,string>;
   capabilities: string[];
   state_version: number;
   id: string;

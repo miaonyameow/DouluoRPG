@@ -1,0 +1,48 @@
+{
+  "npcs": [
+    {
+      "name": "芦笙",
+      "identity": "摆渡人",
+      "affinity": 8
+    }
+  ],
+  "items": {
+    "tokens": [
+      {
+        "name": "旧铜哨",
+        "origin": "渡口"
+      }
+    ]
+  },
+  "souls": [
+    {
+      "name": "渡鸦",
+      "type": "兽武魂"
+    }
+  ],
+  "origins": [
+    {
+      "title": "摆渡人",
+      "background": "从小跟着芦笙摆渡。"
+    }
+  ],
+  "prompt": "芦笙听见铜哨才会在夜里出船。",
+  "events": [
+    {
+      "key": "flood",
+      "title": "春汛封渡",
+      "year": 2638,
+      "month": 3,
+      "outcome": "商队改道"
+    }
+  ],
+  "worldbook": [
+    {
+      "title": "旧渡口",
+      "content": "第三根木桩藏着一只铜哨。",
+      "keywords": [
+        "渡口"
+      ]
+    }
+  ]
+}

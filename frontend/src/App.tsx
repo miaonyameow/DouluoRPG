@@ -1,3 +1,4 @@
+import {Recovery} from "./mods/Recovery";
 import { BookMark } from "./components/BookMark";
 import { version } from "../package.json";
 import { api } from "./api/client";
@@ -181,6 +182,7 @@ export function App() {
             aria-expanded={visible} onClick={toggleSide}><Ink name="panel"/></button>}
         </nav>
       </header>
+      {currentSave && <Recovery save={currentSave} install={()=>setModManagerOpen(true)}/>}
       {serverVersion && serverVersion!==version && <div className="notice" role="alert">
         <span>界面 V{version} 与服务 V{serverVersion} 版本不同。请等当前回合结束，关闭旧服务并重新运行「一键启动」。</span>
         <button className="shrink-0" aria-label="关闭版本提示" onClick={()=>setServerVersion("")}><Ink name="x"/></button>

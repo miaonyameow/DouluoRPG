@@ -1,3 +1,4 @@
+import {Slot} from "../../mods/Slot";
 import {useMode,changeMode} from "./RollReceipt";
 import {modes,visibleRoll} from "./rollDisplay";
 import { useRef, useState } from "react";
@@ -81,6 +82,7 @@ export function Growth({blocked}:{blocked:boolean}) {
             onClick={()=>{draft("【成长】研究｜"+name.trim()+"｜"+idea.trim())}}>拟定研究</button>
         </details>}
       </>}
+    <Slot name="growth"/>
     </dialog>
   </>;
 }

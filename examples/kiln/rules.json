@@ -1,0 +1,34 @@
+{
+  "resources": {
+    "fire": {
+      "name": "炉火",
+      "max": 10,
+      "default": 5,
+      "per_day": 1
+    },
+    "practice": {
+      "name": "丹术",
+      "max": 100
+    }
+  },
+  "actions": {
+    "brew": {
+      "name": "炼制清心散",
+      "materials": {
+        "灵草": 2
+      },
+      "cost": {
+        "fire": 1
+      },
+      "award": {
+        "清心散": 1
+      },
+      "success": {
+        "practice": 4
+      },
+      "failure": {
+        "practice": 1
+      }
+    }
+  }
+}

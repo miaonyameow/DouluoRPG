@@ -46,3 +46,18 @@ def recoverable():
 @router.post("/{save_id}/resume/{message_id}")
 async def resume(save_id: int, message_id: int):
     return {"warnings": await resume_followup(save_id, message_id)}
+
+@router.post("/{save_id}/core-copy", status_code=201,response_model=SaveResponse)
+def core_copy(save_id:int):
+    from app.services.save_archive import dump, SNAPSHOTS
+    import hashlib
+    envelope=json.loads(export_save(save_id))
+    data=envelope["data"]
+    data["save"]["enabled_mods_json"]="[]"
+    data["save"]["name"]=data["save"]["name"][:42]+" · 本体副本"
+    data["characters"][0]["mod_states_json"]="{}"
+    # Old rollback images could silently bring back the missing plugins.
+    for message in data["messages"]:
+        for key in SNAPSHOTS:message[key]="{}"
+    envelope["sha256"]=hashlib.sha256(dump(data)).hexdigest()
+    return import_save(dump(envelope))

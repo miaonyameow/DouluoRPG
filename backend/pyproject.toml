@@ -1,6 +1,6 @@
 [project]
 name = "douluo-rpg-backend"
-version = "0.3.19"
+version = "0.4.9"
 description = "Backend service for Douluo AI RPG"
 requires-python = ">=3.10"
 dependencies = [

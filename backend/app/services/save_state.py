@@ -262,9 +262,12 @@ def load_save_full_state(conn: sqlite3.Connection, save_id: int) -> SaveFullStat
     save_resp = row_to_save(save_row)
     char_row = ensure_character_row(conn, save_id, save_row["name"])
     npc_rows = conn.execute("SELECT * FROM npcs WHERE save_id = ? ORDER BY is_favorite DESC, affinity DESC, id ASC", (save_id,)).fetchall()
+    from app.mods.safety import dependencies
+    save_resp.required_mods = dependencies(save_resp.enabled_mods, _safe_json_loads(char_row["mod_states_json"], {}))
+    readonly = any(x["error"] for x in save_resp.required_mods)
     return SaveFullStateResponse(
         save=save_resp,
-        character=row_to_character(char_row, save_resp.enabled_mods),
+        character=row_to_character(char_row, [] if readonly else save_resp.enabled_mods),
         npcs=[row_to_npc(r) for r in npc_rows],
     )
 

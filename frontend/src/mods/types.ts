@@ -47,7 +47,9 @@ export interface ModCreatorProps {
   onApplyTemplate?: (patch: ModCreatorTemplatePatch) => void;
 }
 
+export type ModSlot = "action" | "growth" | "world" | "battle" | "people" | "settings";
 export interface FrontendModDefinition {
+  slots?: Partial<Record<ModSlot, ComponentType<ModWidgetProps>>>;
   id: string;
   /** Optional journal presentation. Only one replaces the primary stats at a time. */
   journal?: {

@@ -32,15 +32,14 @@ class GameMod:
     """
     Base interface for all pluggable Douluo RPG MODs.
 
-    To create a new MOD:
-      1. Create a folder `backend/app/mods/<mod_id>/`
-      2. Put a `mod.py` inside defining a subclass of `GameMod` and exporting `MOD = YourMod()`.
-      3. Optionally add a matching frontend folder `frontend/src/mods/<mod_id>/index.tsx`
-         exporting `default` (FrontendModDefinition) for custom UI panels.
-      4. Both backend and frontend auto-discover MODs at startup — zero central boilerplate edits needed!
+    See MOD_DEV_GUIDE.md for the external package format.
     """
 
     manifest: ModManifest
+
+    def query(self, name: str, params: dict[str, str]) -> Any:
+        """Read-only, package-local lookup. No access to a save through this API."""
+        raise ValueError("扩展没有提供此查询")
 
     def growth_bonuses(self, character: CharacterCreatePayload) -> dict[str, int]:
         """Flat attribute scores, before the global cap. No mutation or network I/O."""
@@ -69,7 +68,7 @@ class GameMod:
 
     def current_state(self, state: dict[str, Any]) -> dict[str, Any]:
         """Hooks produce current data even when they rebuild state from scratch."""
-        return {**state, "_schema_version": self.manifest.state_version}
+        return {**state, "_schema_version": self.manifest.state_version, "_package_version": self.manifest.version}
 
     def initial_state(self, state: dict[str, Any], era: str, year: int) -> dict[str, Any]:
         return state or self.default_state()

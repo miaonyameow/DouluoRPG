@@ -1,12 +1,12 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title Douluo AI RPG v0.3.19
+title Douluo AI RPG v0.4.9
 
 cd /d "%~dp0"
 
 echo ========================================================
-echo   斗罗手记 AI 跑团  v0.3.19  一键启动器
+echo   斗罗手记 AI 跑团  v0.4.9  一键启动器
 echo ========================================================
 echo.
 

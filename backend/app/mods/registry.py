@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-import importlib
 from functools import lru_cache
 import json
 import sqlite3
 from copy import deepcopy
-from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from app.mods.base import DivineContext, GameMod
@@ -14,43 +12,13 @@ from app.schemas.mod import DouluoRuleOverride, ModManifest, ModPromptInjection
 if TYPE_CHECKING:
     from app.schemas.character import CharacterCreatePayload
 
-MODS_DIR = Path(__file__).resolve().parent
-_MOD_REGISTRY: dict[str, GameMod] = {}
-_DISCOVERED = False
+from app.mods import loader
 
 
 def discover_mods(force_reload: bool = False) -> dict[str, GameMod]:
-    """Auto-discover all MOD packages in `backend/app/mods/<mod_id>/mod.py`."""
-    global _DISCOVERED
-    if _DISCOVERED and not force_reload:
-        return _MOD_REGISTRY
-
     if force_reload:
-        _MOD_REGISTRY.clear()
-
-    for entry in sorted(MODS_DIR.iterdir(), key=lambda p: p.name):
-        if not entry.is_dir():
-            continue
-        if entry.name.startswith("_") or entry.name == "__pycache__":
-            continue
-        mod_file = entry / "mod.py"
-        if not mod_file.is_file():
-            continue
-        module_name = f"app.mods.{entry.name}.mod"
-        try:
-            module = importlib.import_module(module_name)
-            if force_reload:
-                module = importlib.reload(module)
-            instance = getattr(module, "MOD", None)
-            if instance is None and hasattr(module, "get_mod"):
-                instance = module.get_mod()
-            if isinstance(instance, GameMod):
-                _MOD_REGISTRY[instance.manifest.id] = instance
-        except Exception as exc:
-            print(f"[MOD Registry] Failed to load MOD '{entry.name}': {exc}")
-
-    _DISCOVERED = True
-    return _MOD_REGISTRY
+        loader.scan()
+    return loader.current.active
 
 
 def list_mods() -> list[GameMod]:
@@ -75,7 +43,8 @@ def list_manifests() -> list[ModManifest]:
 
 
 def active_mods(ids: list[str] | None) -> list[GameMod]:
-    return [mod for mid in dict.fromkeys(ids or []) if (mod := get_mod(mid)) is not None]
+    enabled = set(ids or [])
+    return [mod for mid, mod in discover_mods().items() if mid in enabled]
 
 
 def canon_aliases(ids: list[str] | None, era: str) -> dict[str, str]:
@@ -110,11 +79,14 @@ def validate_mod_combination(mod_ids: list[str]) -> list[str]:
     unique_ids = list(dict.fromkeys(mod_ids))
     for mid in unique_ids:
         if mid not in reg:
-            errors.append(f"未找到内置 MOD：{mid}")
+            errors.append(f"未找到可用 MOD：{mid}")
     for mid in unique_ids:
         mod = reg.get(mid)
         if not mod:
             continue
+        for dep in mod.manifest.requires:
+            if dep not in unique_ids:
+                errors.append(f"{mid} 需要先启用 {dep}")
         for conflict_id in mod.manifest.conflicts_with:
             if conflict_id in unique_ids:
                 other = reg.get(conflict_id)

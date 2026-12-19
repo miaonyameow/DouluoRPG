@@ -5,6 +5,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Response
 
+from app.mods.safety import check
 from app.db import db_session
 from app.schemas.world import (
     WorldbookBulkImportRequest,
@@ -81,6 +82,7 @@ def list_worldbook_entries(
 def create_worldbook_entry(payload: WorldbookEntryCreate) -> WorldbookEntryResponse:
     with db_session() as conn:
         if payload.save_id is not None:
+            check(conn,payload.save_id)
             exists = conn.execute("SELECT 1 FROM saves WHERE id = ?", (payload.save_id,)).fetchone()
             if not exists:
                 raise HTTPException(status_code=404, detail="目标存档不存在")
@@ -114,6 +116,7 @@ def update_worldbook_entry(entry_id: int, payload: WorldbookEntryUpdate) -> Worl
         if existing is None:
             raise HTTPException(status_code=404, detail="世界书词条不存在")
 
+        if existing["save_id"]:check(conn,existing["save_id"])
         new_layer = payload.layer if payload.layer is not None else existing["layer"]
         new_era = payload.era_scope if payload.era_scope is not None else existing["era_scope"]
         new_vis = payload.era_visibility if payload.era_visibility is not None else existing["era_visibility"]
@@ -143,6 +146,8 @@ def update_worldbook_entry(entry_id: int, payload: WorldbookEntryUpdate) -> Worl
 @router.delete("/{entry_id}", status_code=204)
 def delete_worldbook_entry(entry_id: int) -> Response:
     with db_session() as conn:
+        existing=conn.execute("SELECT save_id FROM worldbook_entries WHERE id=?",(entry_id,)).fetchone()
+        if existing and existing[0]:check(conn,existing[0])
         cur = conn.execute("DELETE FROM worldbook_entries WHERE id = ?", (entry_id,))
         if cur.rowcount == 0:
             raise HTTPException(status_code=404, detail="世界书词条不存在")
@@ -155,6 +160,7 @@ def bulk_import_worldbook(payload: WorldbookBulkImportRequest) -> WorldbookBulkI
     updated = 0
     with db_session() as conn:
         if payload.save_id is not None:
+            check(conn,payload.save_id)
             exists = conn.execute("SELECT 1 FROM saves WHERE id = ?", (payload.save_id,)).fetchone()
             if not exists:
                 raise HTTPException(status_code=404, detail="目标存档不存在")

@@ -75,6 +75,7 @@ export interface SaveItem {
   pregame_backstory?: string;
   opening_pitch: string;
   enabled_mods: string[];
+  required_mods?: {id:string;version?:string;state_version:number;error:string}[];
   active_preset_id: number | null;
   current_turn: number;
   updated_at: string;

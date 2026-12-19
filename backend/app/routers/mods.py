@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from app.db import db_session
@@ -66,6 +66,10 @@ def enable_mod_for_save(save_id: int, payload: ModToggleRequest) -> ModActionRes
         char = CharacterCreatePayload.model_validate(
             full_state.character.model_dump(exclude={"id", "save_id"})
         )
+        for key in next_enabled:
+            addon = get_mod(key)
+            if addon and addon.manifest.era_scope and full_state.save.era not in addon.manifest.era_scope:
+                raise HTTPException(409, f"{key} 不适用当前时代")
         init_state = (
             payload.initial_state
             if isinstance(payload.initial_state, dict)
@@ -138,6 +142,10 @@ def disable_mod_for_save(save_id: int, payload: ModToggleRequest) -> ModActionRe
             )
 
         next_enabled = [m for m in enabled if m != payload.mod_id]
+        for other in next_enabled:
+            dep = get_mod(other)
+            if dep and payload.mod_id in dep.manifest.requires:
+                raise HTTPException(409, "请先停用 " + other)
         char = CharacterCreatePayload.model_validate(
             full_state.character.model_dump(exclude={"id", "save_id"})
         )
@@ -210,7 +218,13 @@ def execute_mod_action(
         )
         cur_state = char.mod_states.get(mod_id) or mod.default_state()
         try:
-            char, next_state, warnings = mod.handle_action(payload.action, payload.payload, char, cur_state)
+            from app.mods.rules import RulePack
+            if isinstance(mod, RulePack):
+                if payload.payload.get("seq") != cur_state.get("_seq",0):
+                    raise HTTPException(409,"操作已结算，请刷新")
+                char,next_state,warnings = mod.resolve(payload.action,cur_state,char,full_state)
+            else:
+                char, next_state, warnings = mod.handle_action(payload.action, payload.payload, char, cur_state)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -228,3 +242,61 @@ def execute_mod_action(
         npcs=refreshed.npcs,
         warnings=warnings,
     )
+
+@router.get("/api/extensions/{mid}/{revision}/cover.png")
+def cover(mid: str, revision: str):
+    from app.mods import loader
+    from fastapi import Response
+
+    with loader.lock:
+        p = loader.current.packages.get(mid)
+        if not p or p.revision != revision:
+            raise HTTPException(404)
+        file = p.path / "cover.png"
+        if file.is_symlink() or not file.is_file() or file.stat().st_size > 1024**2 or loader.digest(p.path)!=revision:
+            raise HTTPException(404)
+        data = file.read_bytes()
+        if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise HTTPException(404)
+        return Response(data, media_type="image/png", headers={"X-Content-Type-Options":"nosniff"})
+
+@router.get("/api/extensions/{mid}/{revision}/frontend/{name}")
+def frontend_file(mid: str, revision: str, name: str):
+    from app.mods import loader
+    from fastapi import Response
+
+    with loader.lock:
+        p = loader.current.packages.get(mid)
+        if not (p and p.instance and p.trusted and p.kind == "code"
+                and p.revision == revision and name in ("index.js","style.css")):
+            raise HTTPException(404, "扩展资源不可用")
+        path = p.path / "frontend" / name
+        if not path.is_file() or loader.digest(p.path) != revision:
+            raise HTTPException(409, "扩展已变化，请重新扫描")
+        return Response(path.read_bytes(), media_type="text/javascript" if name.endswith(".js") else "text/css",
+                        headers={"X-Content-Type-Options":"nosniff","Cache-Control":"no-store"})
+
+@router.get("/api/extensions/{mid}/{revision}/query/{name}")
+def query_package(mid: str, revision: str, name: str, request: Request):
+    obj=get_mod(mid)
+    if not obj or obj.manifest.revision != revision:
+        raise HTTPException(404, "扩展不可用或已更新")
+    try:
+        return obj.query(name,dict(request.query_params))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(409, f"扩展 {mid} 查询失败") from exc
+
+@router.post("/api/saves/{save_id}/mods/{mid}/forget")
+def forget(save_id:int,mid:str,confirm:str):
+    if confirm!=mid:raise HTTPException(400,"请确认清理对象")
+    with db_session() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        state=load_save_full_state(conn,save_id)
+        if mid in state.save.enabled_mods:raise HTTPException(409,"请先停用")
+        row=conn.execute("SELECT mod_states_json FROM characters WHERE save_id=?",(save_id,)).fetchone()
+        states=json.loads(row[0])
+        states.pop(mid,None)
+        conn.execute("UPDATE characters SET mod_states_json=? WHERE save_id=?",(json.dumps(states,ensure_ascii=False),save_id))
+        return {"cleared":mid}

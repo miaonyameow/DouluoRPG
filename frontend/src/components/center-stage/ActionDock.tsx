@@ -1,3 +1,4 @@
+import {Slot} from "../../mods/Slot";
 import { Living } from "./Living";
 import { Growth } from "./Growth";
 import { actions, directive, pacing } from "./actions";
@@ -87,8 +88,11 @@ export function ActionDock({choices, blocked}: {choices:string[];blocked:boolean
     setTempo("正常");
     setExtra("");
   }
+  const {saves,currentSaveId}=useGameFields("saves","currentSaveId");
+  if(saves.find(s=>s.id===currentSaveId)?.required_mods?.some(m=>m.error))return null;
   return <section className={"action-dock size-"+storyFontSize} aria-label="行动">
     <Living blocked={blocked}/>
+    {!blocked && <Slot name="action"/>}
     <Growth blocked={blocked}/>
     <details className="pace-picker">
       <summary>本回合节奏 · {tempo}{extra.trim() && " · 已加导演指令"}</summary>

@@ -25,15 +25,16 @@ SEED_DATA_FILES = [
 
 README_CONTENT = f"""# 斗罗手记 AI 跑团（{VERSION} Release）
 
-## 快速开始（一键启动）
-1. 确保本机已安装 **Python 3.10 或更高版本**（无需安装 Node.js）。
-2. 解压本压缩包到任意无特殊符号的路径（例如 `D:\\DouluoRPG`）。
-3. 双击根目录下的 **`一键启动.bat`**：
-   - 首次运行会自动创建本地虚拟环境并安装所需依赖（支持自动切换清华镜像源）。
-   - 服务就绪后会自动在默认浏览器打开游戏页面（默认 `http://127.0.0.1:8000`，端口冲突时自动顺延）。
-4. 进入游戏后：
-   - 点击顶栏 **「设置」中的「模型」**，填入 OpenAI 兼容接口的 Base URL 与 API Key，系统将自动读取该接口可用模型供下拉选择。
-   - 在封面点击 **「新建冒险」**，或点击顶栏存档名进入冒险书架，即可选择斗一/斗二/斗三具体斗罗历年份与剧情节点、从 76 种原著武魂库选配武魂（或自定义/双生）、填写完整档案并使用 **AI 一键扩写补完汇总角色卡**。
+## 快速开始
+1. Windows 需安装 Python 3.10 或更高版本，首次启动时联网安装依赖，无需 Node.js。
+2. 完整解压到新的可写目录，双击 一键启动.bat。关闭控制台将停止服务。
+3. 可以先体验试玩序章。正式游玩请在设置中配置自己的模型服务及 API Key，使用可能收费。
+
+## V0.4.9 外部扩展
+在工具 → 管理 MOD 中选择 ZIP 或拖入文件，安装后在存档内启用。扩展也可以直接放入游戏根目录的 mods 文件夹，然后重新扫描。
+代码型扩展可访问本机、密钥和游戏数据，仅信任你了解的作者。卸载后重启程序可清除已执行的代码。
+升级前备份 data 和 mods。新目录中放回原有 mods 后重新确认信任。缺失依赖时可以阅读、重新安装或创建本体副本。
+停用会保留角色的扩展状态和已经发生的世界变化。本体副本不含扩展状态与旧回溯点。
 
 ## V0.3.19 世界自主运行与人物命运
 
@@ -114,7 +115,7 @@ README_CONTENT = f"""# 斗罗手记 AI 跑团（{VERSION} Release）
 - `data/`：内置三层世界书、武魂库、特殊天赋库与三部曲大小事件年表；首次启动后会自动生成本地存档数据库 `data/game.db`（请勿分享游戏数据库，配置的模型服务会接收请求所需的剧情和身份验证信息）
 
 ## 更新与存档
-- 升级前关闭游戏，备份原目录的 data/game.db。请在新目录解压，勿覆盖旧目录。使用过 MOD 的存档请继续在原版本游玩。若有 -wal 或 -shm 文件，先用 SQLite 在线备份生成一致副本。
+- 升级前关闭游戏，备份原目录的 data/game.db。请在新目录解压，勿覆盖旧目录。带有扩展的存档请先恢复对应版本。若有 -wal 或 -shm 文件，先用 SQLite 在线备份生成一致副本。
 - 本版本会自动补充缺少的数据库字段。旧版未保存开场前快照时，首回合仍可阅读和使用下回合纠偏。
 - 最近 15 回合支持快照回溯。重生成或当场纠偏成功后会替换目标回合及之后的剧情，请先确认范围。
 - 此为本体版，不附带 MOD。个人存档及模型密钥不在发布包中。
@@ -135,7 +136,10 @@ def _copy_backend(dst_backend: Path) -> None:
     shutil.copytree(
         src_app,
         dst_app,
-        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".DS_Store"),
+        ignore=lambda parent,names: [
+            n for n in names if n in {"__pycache__",".DS_Store"} or n.endswith((".pyc",".pyo"))
+            or (Path(parent)==src_app/"mods" and (Path(parent)/n).is_dir())
+        ],
     )
     shutil.copy2(PROJECT_ROOT / "backend" / "pyproject.toml", dst_backend / "pyproject.toml")
     shutil.copy2(PROJECT_ROOT / "backend" / "requirements.txt", dst_backend / "requirements.txt")
@@ -160,16 +164,16 @@ def main() -> None:
     ]:
         if marker not in (PROJECT_ROOT / relative).read_text(encoding="utf-8"):
             raise RuntimeError(f"Inconsistent release version in {relative}")
-    # This distribution is core-only. The frontend discovers extensions at compile time.
+    # This distribution is core-only. Player extensions live outside both source trees.
     for path in (PROJECT_ROOT / "backend/app/mods", PROJECT_ROOT / "frontend/src/mods"):
-        if any(child.is_dir() and child.name != "__pycache__" for child in path.iterdir()):
+        if any(f.is_file() and "__pycache__" not in f.parts for f in path.glob("*/**/*")):
             raise RuntimeError("Build the core release from a clean checkout without add-ons.")
     dist_dir = _ensure_frontend_built()
 
     RELEASE_DIR.mkdir(parents=True, exist_ok=True)
     if STAGE_DIR.exists():
         if (any((STAGE_DIR / "data").glob("game.db*")) or (STAGE_DIR / "backend/.venv").exists()
-                or (STAGE_DIR / "data/backups").exists()):
+                or (STAGE_DIR / "data/backups").exists() or any((STAGE_DIR / "mods").glob("*")) or (STAGE_DIR / ".mod-state").exists()):
             raise RuntimeError("Existing release has been used for play. Preserve it and choose a fresh staging directory.")
         shutil.rmtree(STAGE_DIR)
     if ZIP_PATH.exists():
@@ -192,7 +196,7 @@ def main() -> None:
     # 4. Copy clean seed data ONLY (strictly exclude private game.db & 349MB douluo_lore.db)
     dst_data = STAGE_DIR / "data"
     dst_data.mkdir(parents=True)
-    (dst_data / "custom_plugins").mkdir(parents=True)
+    (STAGE_DIR / "mods").mkdir(parents=True, exist_ok=True)
     for fname in SEED_DATA_FILES:
         src = PROJECT_ROOT / "data" / fname
         if not src.is_file():
@@ -211,7 +215,7 @@ def main() -> None:
         for path in sorted(STAGE_DIR.rglob("*")):
             arcname = path.relative_to(RELEASE_DIR).as_posix()
             if path.is_dir():
-                # Preserve empty directories like data/custom_plugins/
+                # Preserve empty directories like mods/
                 if not any(path.iterdir()):
                     zf.writestr(arcname + "/", "")
             else:

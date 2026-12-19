@@ -1,3 +1,4 @@
+import { downloadPlan, resolvePlan } from "../../../mods/plan";
 import { Crest } from "../../Journal";
 import { ERA_SHORT } from "../../../era";
 import { ModDetails } from "../ModDetails";
@@ -18,6 +19,16 @@ export function EraStep({ model }: { model: CreatorModel }) {
     handlePickTimelineEvent, applyModEnable, toggleModSelection,
   } = model;
 
+  async function importPlan(file: File) {
+    try {
+      if(file.size>65536) throw new Error("方案文件过大");
+      const {ordered,warnings}=resolvePlan(await file.text(),availableMods,era);
+      if(!confirm(["替换已选 MOD 并应用推荐设置，保留已有配置。",ordered.map(m=>m.name).join("、"),...warnings].join("\n"))) return;
+      model.setSelectedMods([]);
+      for(const mod of ordered) applyModEnable(mod);
+      model.setModNotice("已应用方案 · "+ordered.map(m=>m.name).join("、"));
+    } catch(e) {model.setModNotice(String(e))}
+  }
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -105,6 +116,12 @@ export function EraStep({ model }: { model: CreatorModel }) {
         <PixelBox variant="subtle" className="p-3 space-y-2.5 border-px-gold/60">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3>扩展 MOD</h3>
+            <label className="cursor-pointer text-xs">导入启用方案
+              <input type="file" className="sr-only" accept=".json" onChange={e=>{
+                const f=e.target.files?.[0]; e.target.value=""; if(f) void importPlan(f);
+              }}/>
+            </label>
+            {!!selectedMods.length && <button type="button" className="text-xs" onClick={()=>downloadPlan(availableMods.filter(m=>selectedMods.includes(m.id)))}>导出启用方案</button>}
             {selectedMods.length > 0 && (
               <span className="px-2 py-0.5 text-[11px] font-bold bg-px-gold/10 text-px-gold">
                 已选 {selectedMods.length} 个 MOD

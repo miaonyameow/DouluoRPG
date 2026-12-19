@@ -1,3 +1,4 @@
+import {Slot} from "../../mods/Slot";
 import { useRef, useState } from "react";
 import { useGameFields } from "../../store/gameStore";
 import { requestJson } from "../../api/http";
@@ -745,7 +746,8 @@ export function Living({ blocked }: { blocked: boolean }) {
                 </div>
               </>
             )}
-          </fieldset>
+          <Slot name={tab==="战局"?"battle":tab==="故人"?"people":"world"}/>
+    </fieldset>
         )}
       </dialog>
     </>

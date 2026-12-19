@@ -1,3 +1,4 @@
+import { bootstrapInterfaces } from "../mods/bootstrap.ts";
 import type { GameSlice } from "./types.ts";
 import { api } from "../api/client.ts";
 import type { MessageItem, SaveCreatePayload, SaveItem } from "../api/client.ts";
@@ -47,13 +48,13 @@ export const createSavesSlice: GameSlice<SavesSlice> = (set, get, session) => ({
         api.getWritingStylesCatalog().catch(() => ({ items: [] })),
         api.listMods().catch(() => []),
       ]);
+      await bootstrapInterfaces(availableMods);
       set({ profiles, saves, writingStyles: stylesRes.items, availableMods });
 
       if (saves.length > 0) {
         await get().selectSave(saves[0].id);
       } else {
-        set({
-                                                        });
+        set({ currentSaveId:null });
       }
     } catch (err) {
       set({ error: err instanceof Error ? err.message : "连接后端失败，请确认 FastAPI 服务已启动" });

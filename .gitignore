@@ -33,9 +33,13 @@ release/
 .DS_Store
 data/backups/
 
-# Keep local add-ons and campaign databases out of the public source tree
+/private_mods/
+/mods/
+/.mod-state/
+/data/custom_plugins/
+
+# Local authoring tools, databases and secrets
 backend/app/mods/*/
 frontend/src/mods/*/
 data/*.db
-data/custom_plugins/
 .env.*

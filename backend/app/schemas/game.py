@@ -98,6 +98,7 @@ class SaveCreateRequest(BaseModel):
 
 
 class SaveResponse(BaseModel):
+    required_mods: list[dict] = Field(default_factory=list)
     id: int
     name: str
     era: EraType

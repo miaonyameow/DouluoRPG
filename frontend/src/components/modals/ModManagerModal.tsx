@@ -1,3 +1,5 @@
+import {Manager} from "../../mods/Manager";
+import {Slot} from "../../mods/Slot";
 import { getFrontendMod } from "../../mods/registry";
 import { Crest } from "../Journal";
 import { ERA_SHORT } from "../../era";
@@ -76,7 +78,7 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
         apply_recommended_settings: applyRecStyle[modId] ?? true,
       });
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "挂载 MOD 失败");
+      setErr(e instanceof Error ? e.message : "启用 MOD 失败");
     } finally {
       setBusyId(null);
     }
@@ -99,13 +101,13 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
   };
 
   const handleDisable = async (modId: string) => {
-    if (!window.confirm("卸载会暂停 MOD 规则，并保留已有角色数据、人物、记忆和世界线改写。若要撤销整个改写，请回溯至挂载前的有效快照。确定卸载？")) return;
+    if (!window.confirm("停用会暂停 MOD 规则，并保留已有角色数据、人物、记忆和世界线改写。若要撤销整个改写，请回溯至启用前的有效快照。确定停用？")) return;
     setBusyId(modId);
     setErr(null);
     try {
       await disableModForCurrentSave(modId);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "卸载 MOD 失败");
+      setErr(e instanceof Error ? e.message : "停用 MOD 失败");
     } finally {
       setBusyId(null);
     }
@@ -116,12 +118,13 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
       <PixelBox variant="gold" className="w-full max-w-3xl max-h-[88vh] flex flex-col">
         <div className="flex items-center justify-between border-b-2 border-px-border px-4 py-3 bg-px-panel-alt">
           <h2 className="text-base font-bold text-px-gold">管理 MOD</h2>
-          <PixelButton size="sm" variant="ghost" onClick={onClose}>
+          <PixelButton aria-label="关闭 MOD 管理" size="sm" variant="ghost" onClick={onClose}>
             ✕
           </PixelButton>
         </div>
 
-        {/* Category Filter Tabs */}
+        <Slot name="settings"/>
+    {/* Category Filter Tabs */}
         <div className="flex flex-wrap items-center gap-1.5 px-4 py-2 border-b-2 border-px-border bg-px-bg">
           {CATEGORY_TABS.map((t) => {
             const cnt =
@@ -143,6 +146,7 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
         </div>
 
         <div className="overflow-y-auto p-4 space-y-4 text-xs">
+          <Manager/>
           {!currentSave && (
             <div className="p-3 bg-px-bg border border-px-border text-px-muted">
               请先载入存档，或在新建冒险时选择 MOD。
@@ -162,7 +166,7 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
                 ⚠ 检测到「可能冲突」MOD，是否仍要同时启用？
               </div>
               <p className="text-xs text-px-gold leading-relaxed">
-                你正准备启用「<strong>{pendingSoftConfirm.mod.name}</strong>」，它与当前已挂载的以下 MOD 存在潜在冲突：
+                你正准备启用「<strong>{pendingSoftConfirm.mod.name}</strong>」，它与当前已启用的以下 MOD 存在潜在冲突：
               </p>
               <ul className="space-y-1 text-xs text-px-gold">
                 {pendingSoftConfirm.conflicts.map((c, i) => (
@@ -173,7 +177,7 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
               </ul>
               <div className="flex justify-end gap-2 pt-1">
                 <PixelButton size="sm" variant="secondary" onClick={() => setPendingSoftConfirm(null)}>
-                  取消挂载
+                  取消启用
                 </PixelButton>
                 <PixelButton
                   size="sm"
@@ -236,7 +240,7 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
                           <div className="flex flex-wrap items-center gap-2">
                             {journal && <Crest icon={journal.icon}/>}
                             <h3 className="text-sm">{mod.short_name || mod.name}</h3>
-                            {isEnabled && <small className="text-px-ok">已挂载</small>}
+                            {isEnabled && <small className="text-px-ok">已启用</small>}
                           </div>
                           {(isEnabled || !activeSoftNames.length) && allSoftNames.length>0 &&
                             <p className="text-xs text-px-gold">可能冲突 · {allSoftNames.join("、")}</p>}
@@ -263,7 +267,7 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
                                 disabled={busyId === mod.id}
                                 onClick={() => void handleDisable(mod.id)}
                               >
-                                {busyId === mod.id ? "卸载中..." : "卸载"}
+                                {busyId === mod.id ? "停用中..." : "停用"}
                               </PixelButton>
                             ) : (
                               <PixelButton
@@ -273,10 +277,10 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
                                 onClick={() => handleEnableClick(mod)}
                               >
                                 {busyId === mod.id
-                                  ? "挂载中..."
+                                  ? "启用中..."
                                   : activeSoftNames.length > 0
-                                    ? "⚠ 叠开挂载"
-                                    : "挂载"}
+                                    ? "⚠ 叠开启用"
+                                    : "启用"}
                               </PixelButton>
                             ))}
                         </div>
@@ -296,7 +300,7 @@ export function ModManagerModal({ open, onClose }: ModManagerModalProps) {
                               }
                               className="accent-px-gold"
                             />
-                            挂载时同步应用推荐人称/文风
+                            启用时同步应用推荐人称/文风
                           </label>
                         )}
 
