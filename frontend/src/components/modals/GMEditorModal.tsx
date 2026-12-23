@@ -190,12 +190,7 @@ function GMEditor({ draft, onClose }: { draft: GMEditState; onClose: () => void 
               </PixelButton>
             </div>
             {showAvatarEditor && (
-              <PixelAvatarEditor
-                value={avatarConfig}
-                onChange={setAvatarConfig}
-                appearanceHint={character.profile?.appearance || ""}
-                genderHint={character.profile?.gender || ""}
-              />
+              <PixelAvatarEditor value={avatarConfig} onChange={setAvatarConfig} />
             )}
 
             <div className="space-y-1.5 pt-1 border-t border-px-border/40">

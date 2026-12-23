@@ -11,7 +11,6 @@
 .folio-person p.text-px-danger {color:rgb(var(--px-danger))}
 .folio-person button {flex:none}
 .medallion {width:64px;flex:none;border-radius:50%;overflow:hidden;outline:1px solid var(--gold);outline-offset:3px}
-.medallion svg {width:100%}
 .portrait-editor {padding:12px}
 .portrait-editor .medallion {width:100px}
 .portrait-editor [role=group] {display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}

@@ -34,30 +34,3 @@ export const SOUL_BONE_SLOT_META: Array<{ slot: SoulBoneSlot; short: string; lab
   { slot: "right_leg", short: "右腿", label: "右腿魂骨" },
   { slot: "external", short: "外附", label: "外附魂骨" },
 ];
-
-export function inferAvatarFromText(appearance: string, gender: string): AvatarConfig {
-  const txt = `${appearance} ${gender}`;
-  const isFemale = gender.includes("女") || txt.includes("少女") || txt.includes("女子");
-  let theme = AURA_THEMES[0];
-  if (txt.includes("冰") || txt.includes("蓝") || txt.includes("海")) theme = AURA_THEMES[1];
-  else if (txt.includes("血") || txt.includes("红") || txt.includes("火") || txt.includes("杀")) theme = AURA_THEMES[2];
-  else if (txt.includes("紫") || txt.includes("星") || txt.includes("月")) theme = AURA_THEMES[3];
-  else if (txt.includes("绿") || txt.includes("生命") || txt.includes("草") || txt.includes("木")) theme = AURA_THEMES[4];
-  return {
-    ...DEFAULT_AVATAR_CONFIG,
-    body_type: isFemale ? "feminine" : "masculine",
-    outfit_primary: theme.primary,
-    outfit_secondary: theme.secondary,
-  };
-}
-
-export function randomizeAvatarConfig(gender = ""): AvatarConfig {
-  const theme = AURA_THEMES[Math.floor(Math.random() * AURA_THEMES.length)];
-  const isFemale = gender.includes("女") ? true : gender.includes("男") ? false : Math.random() > 0.5;
-  return {
-    ...DEFAULT_AVATAR_CONFIG,
-    body_type: isFemale ? "feminine" : "masculine",
-    outfit_primary: theme.primary,
-    outfit_secondary: theme.secondary,
-  };
-}

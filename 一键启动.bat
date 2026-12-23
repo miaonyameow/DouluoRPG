@@ -1,16 +1,24 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title Douluo AI RPG v0.4.9
+title Douluo AI RPG v0.5.9
 
 cd /d "%~dp0"
 
 echo ========================================================
-echo   斗罗手记 AI 跑团  v0.4.9  一键启动器
+echo   斗罗手记 AI 跑团  v0.5.9  一键启动器
 echo ========================================================
 echo.
 
 set "VENV_PY=%~dp0backend\.venv\Scripts\python.exe"
+
+if exist "%VENV_PY%" (
+    "%VENV_PY%" -c "import google.auth.transport.requests" >nul 2>&1
+    if errorlevel 1 (
+        "%VENV_PY%" -m pip install -r "%~dp0backend\requirements.txt"
+        if errorlevel 1 exit /b 1
+    )
+)
 
 if not exist "%VENV_PY%" (
     echo [1/3] 首次运行：正在检测本机 Python 环境...

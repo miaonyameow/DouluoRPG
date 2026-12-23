@@ -22,6 +22,9 @@ from fastapi.testclient import TestClient
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = json.loads((ROOT / "frontend/package.json").read_text(encoding="utf-8"))["version"]
 ZIP = ROOT / "release" / f"DouluoRPG-v{VERSION}-core-win.zip"
+MIXED = "--mixed" in sys.argv
+PROTOCOLS = ("openai", "vertex", "anthropic", "gemini")
+protocol_calls = Counter()
 MODS = []
 TOTAL = 1000
 calls = Counter()
@@ -66,6 +69,58 @@ def prose(n):
     )
 
 
+def switch_routes(c,port,rotation):
+    profiles=[]
+    for index, role in enumerate(("narrator","state_clerk","world_director","default")):
+        kind=PROTOCOLS[(rotation+index)%4]
+        connection=dict(protocol=kind,pricing=dict(input=1,output=2))
+        if kind=="vertex":connection.update(auth="relay_bearer",project="offline")
+        profiles.append(dict(role=role,model_name=role,enabled=True,api_key="offline-"+kind,
+                             base_url=f"http://127.0.0.1:{port}",connection=connection))
+        if kind=="openai":profiles[-1]["base_url"]+="/v1"
+    result=c.put("/api/config/api-profiles",json={"profiles":profiles})
+    assert result.is_success,result.text[:120]
+    log("Routing",[(p["model_name"],p["connection"]["protocol"]) for p in profiles])
+
+
+def decode(path,headers,data):
+    if path=="/v1/chat/completions":
+        assert headers.get("Authorization")==("Bearer offline-openai" if MIXED else "Bearer offline")
+        return "openai",data["model"],data["messages"][0]["content"],data.get("stream")
+    assert MIXED
+    if path=="/v1/messages":
+        assert headers.get("anthropic-version")=="2023-06-01" and headers.get("x-api-key")=="offline-anthropic"
+        return "anthropic",data["model"],data.get("system",""),data["stream"]
+    if path.startswith("/v1beta/models/"):
+        kind="gemini"
+        assert headers.get("x-goog-api-key")=="offline-gemini"
+    else:
+        kind="vertex"
+        assert path.startswith("/v1/projects/offline/locations/global/publishers/google/models/")
+        assert headers.get("Authorization")=="Bearer offline-vertex"
+    assert data["contents"]
+    role=path.split("/")[-1].split(":")[0]
+    if role=="state_clerk":assert data["generationConfig"]["responseMimeType"]=="application/json"
+    system="\n".join(p["text"] for p in data.get("systemInstruction",{}).get("parts",[]))
+    return kind,role,system,path.endswith(":streamGenerateContent?alt=sse")
+
+
+def native_reply(kind,stream,parts):
+    if kind=="anthropic":
+        usage=dict(input_tokens=120,output_tokens=12,cache_read_input_tokens=0)
+        if not stream:
+            return json.dumps(dict(type="message",stop_reason="end_turn",usage=usage,content=[dict(type="text",text=parts[0])]))
+        chunks=[dict(type="message_start",message=dict(usage=usage))]
+        chunks.extend(dict(type="content_block_delta",delta=dict(type="text_delta",text=s)) for s in parts)
+        chunks.extend([dict(type="message_delta",delta=dict(stop_reason="end_turn"),usage=usage),dict(type="message_stop")])
+    else:
+        chunks=[dict(candidates=[dict(content=dict(parts=[dict(text=s)]))]) for s in parts]
+        chunks[-1]["candidates"][0]["finishReason"]="STOP"
+        chunks[-1]["usageMetadata"]=dict(promptTokenCount=120,candidatesTokenCount=12)
+        if not stream:return json.dumps(chunks[0])
+    return "".join("data: "+json.dumps(c,ensure_ascii=False)+"\n\n" for c in chunks)
+
+
 class Endpoint(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     disable_nagle_algorithm = True
@@ -75,16 +130,13 @@ class Endpoint(BaseHTTPRequestHandler):
 
     def do_POST(self):
         global written
-        if self.path != "/v1/chat/completions" or self.headers.get("Authorization") != "Bearer offline":
-            self.send_error(400)
-            return
         data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         ports.add(self.client_address[1])
-        role = data["model"]
-        system = data["messages"][0]["content"]
+        kind,role,system,stream=decode(self.path,self.headers,data)
+        protocol_calls[(kind,role)]+=1
         common = dict(id="offline", model=role, created=10)
         usage = dict(prompt_tokens=120, completion_tokens=12, total_tokens=132)
-        if data.get("stream"):
+        if stream:
             calls["narrator"] += 1
             written += 1
             body = prose(written)
@@ -121,6 +173,7 @@ class Endpoint(BaseHTTPRequestHandler):
                 dict(index=0, message=dict(role="assistant", content=content), finish_reason="stop")
             ]), ensure_ascii=False)
             content_type = "application/json"
+        if kind!="openai":text=native_reply(kind,stream,pieces if stream else [content])
         out = text.encode()
         self.send_response(200)
         self.send_header("Content-Type", content_type + "; charset=utf-8")
@@ -160,6 +213,7 @@ def play(c, sid, n):
 
 def run(root, port):
     sys.path.insert(0, str(root/"backend"))
+    os.environ["DOULUO_MODS_DIR"]=str(root/"mods")
     os.environ["DOULUO_WEB_DIR"] = str(root/"web")
     os.environ["NO_PROXY"] = "127.0.0.1,localhost"
     from app.main import app
@@ -179,6 +233,7 @@ def run(root, port):
         costs = []
         start = time.perf_counter()
         for n in range(1, TOTAL+1):
+            if MIXED and (n-1)%250==0:switch_routes(c,port,(n-1)//250)
             t = time.perf_counter()
             play(c, sid, n)
             costs.append(time.perf_counter()-t)
@@ -199,7 +254,16 @@ def run(root, port):
         assert calls["narrator"] == calls["clerk"] == TOTAL
         assert len(bodies)==TOTAL
         stats = req(c, "/api/config/model-usage")
-        assert len(stats["calls"]) == 200 and stats["clients"] == 2
+        assert len(stats["calls"]) == 200 and stats["clients"] == (3 if MIXED else 2)
+        if MIXED:
+            log("Protocol totals",dict(protocol_calls))
+            # Four configurations, three active HTTP pools each. Leave room for isolated idle reconnects.
+            assert len(ports)<=20, ("connection churn",len(ports))
+            log("Reused connections across 4 rotations:",len(ports),"TCP ports")
+            for kind in PROTOCOLS:
+                assert protocol_calls[(kind,"narrator")]==protocol_calls[(kind,"state_clerk")]==250
+                assert protocol_calls[(kind,"world_director")]>0
+            assert all(abs(x["estimated_cost"]-0.000144)<1e-10 for x in stats["calls"])
         assert all(x["status"]=="stop" and x["reused"] for x in stats["calls"])
         msg = req(c, f"/api/saves/{sid}/messages")
         assert len(msg) == 2*TOTAL
@@ -260,7 +324,7 @@ if __name__ == "__main__":
         raise RuntimeError("Assertions must be enabled.")
     log("Start UTC", dt.datetime.now(dt.timezone.utc).isoformat())
     log("Artifact", ZIP.name, hashlib.sha256(ZIP.read_bytes()).hexdigest())
-    log("TestClient to bundled ASGI app. Actual SDK to loopback HTTP/1.1 stub. No paid API.")
+    log("Bundled ASGI game + loopback HTTP/1.1 only. Mixed protocols:",MIXED)
     t0 = time.perf_counter()
     with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0), Endpoint) as server:
         with zipfile.ZipFile(ZIP) as z:

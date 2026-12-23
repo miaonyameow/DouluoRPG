@@ -25,6 +25,14 @@ test('Legacy colors are read without mutating old presets, invalid layers have s
   assert.deepEqual(toLook({...NEW_AVATAR,pixel:{bg:99,face:-1,mantle:3.5}}),{...inkLook,mantle:0});
 });
 
+test('Old presets with a disabled pixel layer keep their saved look', ()=>{
+  const old = {...NEW_AVATAR, pixel: Object.freeze({...NEW_AVATAR.pixel, enabled:false, face:4})};
+  const look = toLook(old);
+  assert.deepEqual(look, {...inkLook, face:4});
+  assert.equal(fromLook(look,old).pixel.enabled,true);
+  assert.equal(old.pixel.enabled,false);
+});
+
 test('Randomizing respects part locks including shared eye color', ()=>{
   for(let i=0;i<40;i++){
     const next=randomLook(inkLook,['style','extra']);

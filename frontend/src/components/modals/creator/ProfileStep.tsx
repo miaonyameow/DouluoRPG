@@ -19,12 +19,7 @@ export function ProfileStep({ model }: { model: CreatorModel }) {
 
   return (
     <div className="space-y-3">
-      <PixelAvatarEditor
-        value={avatarConfig}
-        onChange={setAvatarConfig}
-        appearanceHint={appearance}
-        genderHint={gender}
-      />
+      <PixelAvatarEditor value={avatarConfig} onChange={setAvatarConfig} />
       <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
         <label className="block sm:col-span-2">
           <span className="text-px-muted">主角姓名 *</span>

@@ -4,7 +4,7 @@
   --px-highlight:197 164 103; --px-gold:134 96 42; --px-accent:54 107 110;
   --px-ok:63 115 83; --px-danger:157 63 50; --px-shadow:#a89372; --px-input-bg:#fffdf6; --px-gold-dim:138 96 45;
   --serif:"Noto Serif SC","Songti SC",SimSun,serif;
-  --ink:#3B3532; --line:#9b763d50; --gold:#C5A467;
+  --ink:rgb(var(--px-text)); --line:#9b763d50; --gold:#C5A467;
   --paper:rgb(var(--px-panel)); --tint:rgb(var(--px-panel-alt)); --accent:rgb(var(--px-gold));
   --shadow:0 12px 25px -8px #50371a29,0 3px 6px #52391d1c,0 1px 1px #63451b20;
   --jade:#2f6158;--jade-wash:#e3eae0;--binding:#8c6844;--desk:#e4dcce;--card:#fffaf0; --note:#faf1db; --sage:#eff1e5; --primary:#3b3532; --primary-ink:#fffaf0;

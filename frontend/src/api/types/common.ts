@@ -9,7 +9,8 @@ export type NarrativePov = "first" | "second" | "third";
 export type WordCountPreset = "compact" | "standard" | "rich" | "epic" | "custom";
 export type CotDepthPreset = "compact" | "deep" | "ultra";
 export type CritiqueMode = "rewrite_current" | "next_turn";
-export type SoulBoneSlot = "head" | "torso" | "left_arm" | "right_arm" | "left_leg" | "right_leg" | "external";
+export type SoulBoneSlot =
+  "head" | "torso" | "left_arm" | "right_arm" | "left_leg" | "right_leg" | "external";
 export type UiTheme = "bright" | "dark";
 
 export interface WritingStylePresetItem {
@@ -25,7 +26,35 @@ export interface FetchModelsResponse {
   error: string | null;
 }
 
+export interface ModelTestResult {
+  protocol: Connection["protocol"];
+  model: string;
+  modelVersion?: string;
+}
+
+export interface GenerationTestResult {
+  ok: boolean;
+  narrator?: ModelTestResult;
+  state_clerk?: ModelTestResult;
+}
+
+export type Pricing = {
+  currency?: "USD" | "CNY";
+  input?: number | null;
+  output?: number | null;
+  cached?: number | null;
+  write?: number | null;
+};
+export interface Connection {
+  pricing?: Pricing;
+  fallback_role?: AgentRole | null;
+  protocol: "openai" | "vertex" | "gemini" | "anthropic";
+  auth?: "key" | "service_account" | "adc" | "express" | "relay_key" | "relay_bearer";
+  project?: string;
+  location?: string;
+}
 export interface ApiProfileItem {
+  connection?: Connection;
   role: AgentRole;
   enabled: boolean;
   base_url: string;
@@ -37,6 +66,13 @@ export interface ApiProfileItem {
 }
 
 export interface ModelCall {
+  currency?: string | null;
+  estimated_cost?: number | null;
+  thought_tokens?: number | null;
+  cache_write_tokens?: number | null;
+  protocol: string;
+  failover_from?: string | null;
+  http_status?: number | null;
   role: AgentRole;
   model: string;
   streaming: boolean;

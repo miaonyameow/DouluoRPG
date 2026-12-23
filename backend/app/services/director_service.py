@@ -132,7 +132,7 @@ async def regenerate_director_outline(save_id: int, player_goal: str) -> Directo
                     ),
                 },
             ],
-            temperature=0.5,
+            temperature=0.5, output="director",
         )
         data = extract_and_clean_json(raw)
         arc_title = str(data.get("current_arc_title") or "").strip()

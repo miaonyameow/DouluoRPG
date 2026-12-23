@@ -4,7 +4,7 @@ const key = "douluo.creator.v1";
 export function modelsReady(profiles: ApiProfileItem[]) {
   return ["narrator", "state_clerk"].every(role => profiles.some(p =>
     (p.role === "default" || (p.role === role && p.enabled)) &&
-    !!p.model_name.trim() && (p.has_api_key || !!p.api_key.trim())));
+    !!p.model_name.trim() && (p.connection?.auth==="adc" || p.has_api_key || !!p.api_key.trim())));
 }
 
 export function readDraft(): Record<string, unknown> {

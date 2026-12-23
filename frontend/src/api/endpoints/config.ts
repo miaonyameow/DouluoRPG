@@ -1,9 +1,10 @@
-import type { ModelCall } from "../types/common.ts";
+import type { GenerationTestResult, ModelCall, ModelTestResult } from "../types/common.ts";
 import { requestJson } from "../http.ts";
 import type { AgentRole, ApiProfileItem, FetchModelsResponse } from "../types/index.ts";
 
 export const configApi = {
-  testGeneration: () => requestJson<{ok: boolean}>("/api/config/test-generation", { method: "POST" }),
+  testRole: (role: AgentRole) => requestJson<ModelTestResult>("/api/config/test-role/"+role,{method:"POST"}),
+  testGeneration: () => requestJson<GenerationTestResult>("/api/config/test-generation", { method: "POST" }),
   getModelUsage: () => requestJson<{clients: number; calls: ModelCall[]}>("/api/config/model-usage"),
   health: () => requestJson<{ status: string; version?: string }>("/api/health"),
 
@@ -20,7 +21,7 @@ export const configApi = {
     return data.profiles;
   },
 
-  fetchAvailableModels: (payload: { base_url: string; api_key: string; role?: AgentRole; use_saved_key?: boolean }) =>
+  fetchAvailableModels: (payload: { connection?:ApiProfileItem["connection"]; base_url: string; api_key: string; role?: AgentRole; use_saved_key?: boolean }) =>
     requestJson<FetchModelsResponse>("/api/config/models", {
       method: "POST",
       body: JSON.stringify(payload),

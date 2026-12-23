@@ -21,6 +21,12 @@ CREATE TABLE IF NOT EXISTS api_profiles (
     extra_params_json TEXT NOT NULL DEFAULT '{}'
 );
 
+CREATE TABLE IF NOT EXISTS model_presets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    profiles_json TEXT NOT NULL
+);
+
 -- 2. 导入筛选后的 SillyTavern Preset
 CREATE TABLE IF NOT EXISTS presets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -221,6 +227,7 @@ CREATE TABLE IF NOT EXISTS character_presets (
 
 # (table_name, column_name, column_definition)
 COLUMN_MIGRATIONS: list[tuple[str, str, str]] = [
+    ("api_profiles", "connection_json", "TEXT NOT NULL DEFAULT '{}'"),
     # saves
     ("saves", "revision", "INTEGER NOT NULL DEFAULT 0"),
     ("saves", "time_of_day", "TEXT NOT NULL DEFAULT '正午'"),

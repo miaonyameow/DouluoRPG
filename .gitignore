@@ -43,3 +43,9 @@ backend/app/mods/*/
 frontend/src/mods/*/
 data/*.db
 .env.*
+*.pem
+*.key
+/gen-lang-client-*.json
+/*service-account*.json
+/credentials.json
+/.ruff_cache/

@@ -1,12 +1,14 @@
 [project]
 name = "douluo-rpg-backend"
-version = "0.4.9"
+version = "0.5.9"
 description = "Backend service for Douluo AI RPG"
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
     "openai>=1.55.0",
+    "httpx>=0.27.0",
+    "google-auth[requests]>=2.35,<3",
     "pydantic>=2.9.0",
 ]
 

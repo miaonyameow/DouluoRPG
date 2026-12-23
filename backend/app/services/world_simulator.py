@@ -777,7 +777,7 @@ async def run_world_tick(save_id: int, req: WorldTickRequest, *, job_id: int | N
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            temperature=0.4,
+            output="world", temperature=0.4,
         )
         sim = extract_and_clean_json(raw)
         if not isinstance(sim, dict):
@@ -1324,7 +1324,7 @@ async def run_world_pulse(save_id: int, reason: str = "auto", *, job_id: int | N
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            temperature=0.65,
+            output="world", temperature=0.65,
         )
         parsed = extract_and_clean_json(raw)
         if not isinstance(parsed, dict):

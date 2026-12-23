@@ -5,7 +5,7 @@ import { useGameFields } from "../../store/gameStore";
 import { GMEditorModal } from "../modals/GMEditorModal";
 import { Wardrobe } from "../pixel/wardrobe/Wardrobe";
 import { DEFAULT_AVATAR_CONFIG } from "./avatar";
-import { Cameo } from "./Cameo";
+import { PixelCameo } from "../pixel/wardrobe/Portrait";
 import { BoneList, TalentList } from "./SoulRecords";
 import { urgentStates } from "./recordUtils";
 import { PixelButton } from "../pixel/PixelButton";
@@ -38,6 +38,7 @@ export function Traveler({archive, openArchive, closeSide}: {
   const currentSave = saves.find((s) => s.id === currentSaveId);
   const prof = character?.profile;
   if (!character || !currentSave) return null;
+  const avatar = character.avatar_config ?? DEFAULT_AVATAR_CONFIG;
   const mods = (currentSave.enabled_mods ?? []).flatMap(id => {
     const manifest=availableMods.find(m=>m.id===id);
     if (!manifest) return [];
@@ -71,7 +72,7 @@ export function Traveler({archive, openArchive, closeSide}: {
     {!archive && <>
       <section className={"identity "+(selected?.journal?.icon ?? "")}>
         <button className="portrait" title="角色档案" aria-label="角色档案" onClick={openArchive}>
-          <span><Cameo config={character.avatar_config}/></span>
+          <span><PixelCameo config={avatar}/></span>
           <strong>{character.name}</strong>
           <Ink name="next"/>
         </button>
@@ -105,7 +106,7 @@ export function Traveler({archive, openArchive, closeSide}: {
     {archive &&
       <div className="folio">
         <header className="folio-person">
-          <div className="medallion"><Cameo config={character.avatar_config}/></div>
+          <div className="medallion"><PixelCameo config={avatar}/></div>
           <div>
             <h3>{character.name}</h3>
             {byline && <p>{byline}</p>}
@@ -138,7 +139,7 @@ export function Traveler({archive, openArchive, closeSide}: {
         </label>}
       </div>}
 
-      {editingId===currentSave.id && <Wardrobe value={character.avatar_config ?? DEFAULT_AVATAR_CONFIG}
+      {editingId===currentSave.id && <Wardrobe value={avatar}
         saveLabel="保存形象" onApply={next=>updateAvatar(currentSave.id,next)} onClose={()=>setEditingId(null)}/>}
       {gmOpen && <GMEditorModal key={currentSave.id} saveId={currentSave.id} onClose={() => setGmOpen(false)} />}
     </>

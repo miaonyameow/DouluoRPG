@@ -144,7 +144,6 @@
 .identity {--diam:clamp(64px,8.6vh,83px);position:relative;min-height:calc(var(--diam) + 4px)}
 .portrait {display:flex;align-items:center;gap:8px;width:100%;padding:6px 0 0 calc(var(--diam) + 22px);text-align:left}
 .portrait span {position:absolute;top:4px;left:5px;width:var(--diam);border-radius:50%;overflow:hidden;outline:1px solid var(--gold);outline-offset:3px;background:var(--jade-wash)}
-.portrait svg:not(.ink) {width:100%;height:auto}
 .portrait strong {font-size:1.52em}
 .portrait .ink,.goal-slip .ink:last-child,.atlas .ink:last-child {margin-left:auto;color:var(--accent)}
 .identity .rank {display:block;text-align:left;margin:5px 0 0 calc(var(--diam) + 22px);font-size:.98em;color:var(--accent)}
@@ -310,7 +309,7 @@
 .preferences header {display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;padding:12px 22px;border-bottom:1px solid var(--line)}
 .preferences h2 {font-size:1.42em;color:var(--jade)}
 .preferences header button {padding:6px}
-.preferences nav {grid-row:2/4;display:flex;flex-direction:column;gap:7px;padding:20px 13px;background:linear-gradient(90deg,var(--jade-wash),rgb(var(--px-bg)))}
+.preferences nav {grid-column:1;grid-row:2/5;display:flex;flex-direction:column;gap:7px;padding:20px 13px;background:linear-gradient(90deg,var(--jade-wash),rgb(var(--px-bg)))}
 .preferences nav button {display:flex;align-items:center;gap:12px;padding:12px 21px;border-radius:5px;color:var(--muted);font:600 1.08em var(--serif);letter-spacing:.07em}
 .preferences nav button:hover {color:var(--jade)}
 .preferences nav [aria-current],.preferences nav [aria-current]:hover {color:var(--paper);background:var(--jade)}
@@ -324,7 +323,9 @@
 .role-picker button:hover {background:var(--tint)}
 .pref-body .flex.items-center.justify-between {flex-wrap:wrap;gap:7px}
 .pref-body :is(input,select,button) {max-width:100%}
-.pref-body .pref-save,.wizard-nav {position:sticky;bottom:-19px;padding:12px 0;background:var(--paper);border-top:1px solid var(--line);z-index:3}
+.preferences .pref-save {grid-column:2;grid-row:4;flex-shrink:0;margin:0 24px;padding:12px 0;border-top:1px solid var(--line)}
+.preferences .pref-save button {border-radius:5px}
+.wizard-nav {position:sticky;bottom:-19px;padding:12px 0;background:var(--paper);border-top:1px solid var(--line);z-index:3}
 .creation .wizard-nav {bottom:-16px;padding-bottom:10px}
 .creation .creator-steps {background:var(--paper);gap:12px}
 .creation .creator-steps button {border-radius:4px}
@@ -335,11 +336,13 @@
 .creation>div>.pixel-box-subtle {box-shadow:none;background:none;padding-inline:0;border:none;border-top:1px solid var(--line);border-radius:0}
 .creation select {max-width:100%}
 @media(max-width:740px) {
-  .preferences {display:flex}
+  .preferences {display:flex;flex-direction:column}
   .preferences nav {flex-direction:row;gap:2px;padding:7px}
   .preferences nav button {flex:1;justify-content:center;padding:9px 0;gap:6px;font-size:14px}
   .preferences .pref-body {padding:15px}
-  .pref-body .pref-save {bottom:-15px}
+  .preferences .pref-save {margin:0 15px}
+  .pref-body .role-picker {padding-bottom:6px}
+  .pref-body .role-picker + .pixel-box-subtle {margin-top:6px}
   .role-picker button {padding:7px 0}
   .pref-body .flex.gap-1 {flex-wrap:wrap}
   .creation .creator-steps {gap:2px;font-size:13px}

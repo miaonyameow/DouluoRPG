@@ -50,6 +50,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+
+@app.exception_handler(RequestValidationError)
+async def redact_invalid_profile(request,exc):
+    if request.url.path.startswith("/api/config/"):
+        field=".".join(map(str,exc.errors()[0]["loc"][1:]))
+        return JSONResponse(status_code=422,content={"detail":"请检查模型设置字段 "+field})
+    return await request_validation_exception_handler(request,exc)
+
 @app.exception_handler(ModStateError)
 async def unsupported_mod_state(request, exc: ModStateError):
     return JSONResponse(status_code=409, content={"detail": str(exc)})

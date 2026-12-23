@@ -61,7 +61,7 @@ async def generate_turn_danmaku(
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0.9,
+        temperature=0.9, output="danmaku",
     )
     data = extract_and_clean_json(raw)
     raw_comments = data.get("comments") if isinstance(data.get("comments"), list) else []

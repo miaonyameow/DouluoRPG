@@ -74,7 +74,7 @@ async def judge(action, state):
                     },
                     {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
                 ],
-                temperature=0,
+                temperature=0, output="check",
             ),
             12,
         )

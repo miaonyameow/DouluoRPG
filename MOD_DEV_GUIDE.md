@@ -1,6 +1,6 @@
 # 斗罗手记扩展制作与迁移指南
 
-适用于 v0.4.9，接口版本为 1。游戏在启动、安装、卸载和手动扫描时更新清单。普通玩家使用预编译的 Windows 本体即可，不需要运行构建命令。
+适用于 v0.5.9，接口版本为 1。游戏在启动、安装、卸载和手动扫描时更新清单。普通玩家使用预编译的 Windows 本体即可，不需要运行构建命令。
 
 ## 从一个小扩展开始
 
@@ -10,7 +10,7 @@
 {
   "api": 1, "kind": "content", "id": "lantern", "version": "1.0.0",
   "name": "渡口灯火", "author": "渡灯人", "category": "world_rule",
-  "category_label": "世界规则", "min_game": "0.4.9",
+  "category_label": "世界规则", "min_game": "0.5.9",
   "description": "在渡口遇到一位掌灯人。"
 }
 ```
@@ -97,7 +97,7 @@ $python = "backend/.venv/Scripts/python.exe"
 & $python -B scripts/package_mod.py examples/ferry examples/kiln examples/sundial
 & $python -B scripts/build_release.py
 $packs = Get-ChildItem release/extensions/*.zip | ForEach-Object FullName
-& $python -B scripts/soak_mods.py release/DouluoRPG-v0.4.9-core-win.zip @packs
+& $python -B scripts/soak_mods.py release/DouluoRPG-v0.5.9-core-win.zip @packs
 ```
 
 打包工具跳过 src、node_modules 和缓存，但不会替作者识别全部隐私文件。分发前逐项检查 ZIP，确认没有私人数据库、凭据或其他人的素材。

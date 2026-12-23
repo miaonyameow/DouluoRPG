@@ -1,4 +1,7 @@
+import { ConnectionFields } from "./ConnectionFields";
+import { ModelPlans } from "./ModelPlans";
 import { ModelUsage } from "./ModelUsage";
+import { formatModelTest, gemini4Thinking, modelListAccess, modelOptions } from "./modelOptions";
 import { storyStyle } from "../center-stage/storyStyle";
 import { Ink } from "../Ink";
 import { useEffect, useState } from "react";
@@ -91,11 +94,10 @@ const UI_FONT_SCALE_PRESETS: Array<{ scale: number; label: string }> = [
 ];
 
 interface ModelListState {
-  loading: boolean;
-  models: string[];
-  error: string | null;
-  filter: string;
-  manualMode: boolean;
+  request?: symbol;
+  models?: string[];
+  error?: string | null;
+  manualMode?: boolean;
 }
 
 export function SettingsModal({
@@ -180,59 +182,63 @@ export function SettingsModal({
     );
   };
 
-  const fetchModelsForRole = async (item: ApiProfileItem) => {
-    if (!item.api_key.trim() && !item.base_url.trim() && (!item.has_api_key || item.clear_api_key)) return;
+  const setManualMode = (role: AgentRole, manualMode: boolean) => {
     setModelStates((prev) => ({
       ...prev,
-      [item.role]: {
-        models: prev[item.role]?.models ?? [],
-        filter: prev[item.role]?.filter ?? "",
-        manualMode: prev[item.role]?.manualMode ?? false,
-        loading: true,
-        error: null,
-      },
+      [role]: { ...prev[role], manualMode },
     }));
+  };
+
+  const fetchModelsForRole = async (item: ApiProfileItem) => {
+    if (!modelListAccess(item).canFetch) return;
+    const request = Symbol();
+    setModelStates((prev) => ({
+      ...prev,
+      [item.role]: { ...prev[item.role], request, error: null },
+    }));
+    const finish = (error: string | null, models?: string[]) => {
+      setModelStates((prev) => {
+        const state = prev[item.role];
+        // A changed connection or a newly opened draft invalidates the old request.
+        if (state?.request !== request) return prev;
+        return {
+          ...prev,
+          [item.role]: { ...state, request: undefined, models: models ?? state.models, error },
+        };
+      });
+    };
     try {
       const res = await api.fetchAvailableModels({
+        connection:item.connection,
         base_url: item.base_url.trim(),
         api_key: item.api_key.trim(),
         use_saved_key: !item.clear_api_key,
         role: item.role,
       });
-      setModelStates((prev) => ({
-        ...prev,
-        [item.role]: {
-          loading: false,
-          models: res.models,
-          error: res.error,
-          filter: prev[item.role]?.filter ?? "",
-          manualMode: res.models.length === 0,
-        },
-      }));
+      finish(res.error, res.models);
     } catch (err) {
-      setModelStates((prev) => ({
-        ...prev,
-        [item.role]: {
-          loading: false,
-          models: prev[item.role]?.models ?? [],
-          error: err instanceof Error ? err.message : "读取模型列表失败",
-          filter: prev[item.role]?.filter ?? "",
-          manualMode: true,
-        },
-      }));
+      finish(err instanceof Error ? err.message : "读取模型列表失败");
     }
   };
 
-  const handleSaveModels = async (test = false) => {
+  const handleSaveModels = async (test: boolean|"role" = false) => {
     setSaving(true);
     setNotice(null);
     try {
       await saveProfiles(draft);
-      if (test) {
+      if(test==="role"){
+        setNotice("设置已保存，正在单独测试"+ROLE_META[role].label+"…");
+        try{
+          const res=await api.testRole(role);
+          setNotice("测试成功 · " + formatModelTest(res));
+        }catch(error){setNotice(error instanceof Error?error.message:"连接测试失败")}
+      }else if (test) {
         setNotice("设置已保存，正在测试叙事和结算…");
         try {
-          await api.testGeneration();
-          setNotice("叙事和结算均已收到回复，可以开始冒险。");
+          const { narrator, state_clerk } = await api.testGeneration();
+          setNotice(narrator && state_clerk
+            ? "测试成功\n叙事 · " + formatModelTest(narrator) + "\n结算 · " + formatModelTest(state_clerk)
+            : "叙事和结算测试成功，当前后端未提供版本信息。");
         } catch (error) {
           setNotice(error instanceof Error ? error.message : "连接测试失败");
         }
@@ -246,7 +252,7 @@ export function SettingsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-      <PixelBox variant="gold" className="preferences w-full max-w-4xl flex flex-col">
+      <PixelBox variant="gold" className="preferences w-full max-w-4xl">
         <header>
           <h2>设置</h2>
           <button aria-label="关闭设置" onClick={onClose}><Ink name="x"/></button>
@@ -261,7 +267,7 @@ export function SettingsModal({
 
         {notice && tab==="model" && (
           <div className="px-4 pt-2.5">
-            <div className="px-3 py-2 text-xs bg-px-ok/10 border border-px-ok/40 text-px-ok font-bold">
+            <div role="status" className="max-h-32 overflow-y-auto whitespace-pre-line break-words px-3 py-2 text-xs border border-px-border font-bold">
               {notice}
             </div>
           </div>
@@ -561,6 +567,7 @@ export function SettingsModal({
           {/* ==================== TAB 2: API & FULL MODEL PARAMETERS (Item 4) ==================== */}
           {tab === "model" && (
             <div className="space-y-3">
+              <ModelPlans draft={draft} busy={saving} setBusy={setSaving} notice={setNotice}/>
               <ModelUsage />
               <div className="role-picker">
                 {draft.map(p=><button key={p.role} aria-label={ROLE_META[p.role].label} aria-pressed={role===p.role}
@@ -571,12 +578,10 @@ export function SettingsModal({
                 const isDefault = item.role === "default";
                 const active = isDefault || item.enabled;
                 const ms = modelStates[item.role];
-                const rawModels = ms?.models ?? [];
-                const filterText = (ms?.filter ?? "").trim().toLowerCase();
-                const filteredModels = filterText
-                  ? rawModels.filter((m) => m.toLowerCase().includes(filterText))
-                  : rawModels;
-                const showManual = ms?.manualMode || rawModels.length === 0;
+                const { vertex, relay, canFetch } = modelListAccess(item);
+                const options = modelOptions(item.connection?.protocol, item.model_name, ms?.models);
+                const showManual = ms?.manualMode || options.custom;
+                const { isGemini4, supportsXHigh } = gemini4Thinking(item, draft);
                 const ep = item.extra_params ?? {};
                 const paramsOpen = !!expandedParams[item.role];
 
@@ -613,69 +618,91 @@ export function SettingsModal({
 
                     {active && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <label className="block sm:col-span-2">
-                          <span className="text-[11px] text-px-muted">Base URL（兼容 OpenAI / 反代 / 本地 Ollama）</span>
-                          <input
-                            type="text"
-                            value={item.base_url}
-                            onChange={(e) => updateField(item.role, { base_url: e.target.value })}
-                            placeholder="https://api.deepseek.com/v1"
-                            className="pixel-input w-full mt-0.5 px-2.5 py-1.5 text-xs"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="text-[11px] text-px-muted">API Key</span>
-                          <input
-                            type="password"
-                            value={item.api_key}
-                            onChange={(e) => updateField(item.role, { api_key: e.target.value, clear_api_key: false })}
-                            placeholder={item.has_api_key && !item.clear_api_key ? "已保存，留空保留原密钥" : "sk-..."}
-                            className="pixel-input w-full mt-0.5 px-2.5 py-1.5 text-xs"
-                          />
-                        </label>
-                        {item.has_api_key && !item.api_key && (
-                          <label className="flex items-center gap-2 text-xs">
-                            <input type="checkbox" checked={!!item.clear_api_key}
-                              onChange={e => updateField(item.role, { clear_api_key: e.target.checked })} />
-                            保存时清除此角色的密钥
-                          </label>
-                        )}
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] text-px-muted">模型名称</span>
-                            <button
-                              type="button"
-                              disabled={ms?.loading || (!item.api_key.trim() && !item.base_url.trim() && (!item.has_api_key || item.clear_api_key))}
-                              onClick={() => void fetchModelsForRole(item)}
-                              className="text-[11px] text-px-gold hover:underline disabled:opacity-40"
-                            >
-                              {ms?.loading ? "读取中..." : "↻ 读取模型列表"}
-                            </button>
-                          </div>
-                          {!showManual ? (
+                        <ConnectionFields
+                          key={item.role+String(item.connection?.protocol)+String(item.connection?.auth)+String(item.has_api_key)}
+                          item={item}
+                          update={(patch) => {
+                            if (patch.connection || patch.base_url !== undefined || patch.api_key !== undefined || patch.clear_api_key !== undefined) {
+                              setModelStates((prev) => ({ ...prev, [item.role]: {} }));
+                            }
+                            updateField(item.role, patch);
+                          }}
+                        >
+                          <div className={vertex ? "min-w-0 space-y-1 sm:col-span-2" : "min-w-0 space-y-1"}>
+                            <div className="flex flex-wrap items-center gap-3">
+                              <label htmlFor="model-name" className="text-[11px] text-px-muted">模型名称</label>
+                              {!relay && <button
+                                type="button"
+                                disabled={!!ms?.request || !canFetch}
+                                onClick={() => void fetchModelsForRole(item)}
+                                className="border border-px-gold/60 px-2 py-0.5 text-[11px] text-px-gold hover:bg-px-panel-alt disabled:opacity-50"
+                              >
+                                {ms?.request ? "读取中..." : vertex ? "↻ 读取 Vertex 目录" : "↻ 读取模型列表"}
+                              </button>}
+                            </div>
                             <select
-                              value={item.model_name}
-                              onChange={(e) => updateField(item.role, { model_name: e.target.value })}
+                              id="model-name"
+                              value={showManual ? "" : item.model_name}
+                              onChange={(e) => {
+                                const id = e.target.value;
+                                setManualMode(item.role, !id);
+                                if (id) updateField(item.role, { model_name: id });
+                              }}
                               className="pixel-input w-full px-2 py-1.5 text-xs"
                             >
-                              {!item.model_name && <option value="">— 选择模型 —</option>}
-                              {filteredModels.map((mid) => (
-                                <option key={mid} value={mid}>
-                                  {mid}
-                                </option>
-                              ))}
+                              <option value="">自定义模型名称</option>
+                              {options.remote.length > 0 && (
+                                <optgroup label={vertex ? "Vertex 目录" : "接口返回"}>
+                                  {options.remote.map((id) => (
+                                    <option key={id} value={id}>
+                                      {id}{item.connection?.protocol === "gemini" && id === "gemini-4-argon" ? "（已弃用）" : ""}
+                                    </option>
+                                  ))}
+                                </optgroup>
+                              )}
+                              {options.common.length > 0 && (
+                                <optgroup label="常用模型">
+                                  {options.common.map((id) => <option key={id} value={id}>{id}</option>)}
+                                </optgroup>
+                              )}
                             </select>
-                          ) : (
-                            <input
-                              type="text"
-                              value={item.model_name}
-                              onChange={(e) => updateField(item.role, { model_name: e.target.value })}
-                              placeholder="gpt-4o / deepseek-chat / claude-sonnet / gemini-2.5-pro"
-                              className="pixel-input w-full px-2.5 py-1.5 text-xs"
-                            />
-                          )}
-                          {ms?.error && <div className="text-[10px] text-px-gold">⚠ {ms.error}</div>}
+                            {showManual && (
+                              <input
+                                type="text"
+                                aria-label="自定义模型名称"
+                                value={item.model_name}
+                                onChange={(e) => {
+                                  setManualMode(item.role, true);
+                                  updateField(item.role, { model_name: e.target.value });
+                                }}
+                                placeholder="输入服务商提供的模型 ID"
+                                className="pixel-input w-full px-2.5 py-1.5 text-xs"
+                              />
+                            )}
+                            {item.connection?.protocol === "gemini" && item.model_name.trim().replace(/^models\//, "") === "gemini-4-argon" && (
+                              <p className="text-[11px] text-px-gold">
+                                AI Studio 已弃用 Argon。Google 官方接口将旧项目的请求转至 Carbon，按 Carbon 计费。新项目请直接选择 Carbon 或 Neon。
+                              </p>
+                            )}
+                            {vertex && !relay && (
+                              <p className="text-[10px] text-px-muted">
+                                目录仅列出候选模型，能否调用取决于项目权限和区域。
+                              </p>
+                            )}
+                            {ms?.error && <div role="status" className="text-[10px] text-px-gold">⚠ {ms.error}</div>}
+                          </div>
+                        </ConnectionFields>
+                        <div className="sm:col-span-2 flex gap-2 items-center flex-wrap">
+                          <PixelButton size="sm" disabled={saving} onClick={()=>void handleSaveModels("role")}>保存并单测当前模型</PixelButton>
+                          <small>仅发一条短请求，不用备用连接，可能计费。</small>
                         </div>
+                        <label className="text-xs sm:col-span-2">故障切换
+                        <select value={item.connection?.fallback_role??""} className="pixel-input w-full px-2 py-1" onChange={e=>updateField(item.role,{connection:{protocol:"openai",...item.connection,fallback_role:(e.target.value||null) as AgentRole|null}})}>
+                          <option value="">关闭</option>
+                          {draft.filter(x=>x.role!==item.role&&(x.role==="default"||x.enabled)&&x.model_name).map(x=><option key={x.role} value={x.role}>{ROLE_META[x.role].label} · {x.connection?.protocol??"openai"} · {x.model_name}</option>)}
+                        </select>
+                        {item.connection?.fallback_role&&<span>限流、网络故障或服务异常且尚未输出时，将把同一剧情发送给备用服务，可能另外计费。最多切换一次。</span>}
+                        </label>
                       </div>
                     )}
 
@@ -817,8 +844,20 @@ export function SettingsModal({
                               </p>
                             </>
                           )}
+                          <label className="block text-[11px]">结构化输出
+                            <select className="pixel-input w-full px-2 py-1 text-xs" value={String(ep.structured_output??"")} onChange={e=>updateExtra(item.role,"structured_output",e.target.value)}>
+                              <option value="">继承 / 自动</option><option value="auto">按协议自动</option>
+                              <option value="off">仅提示词</option><option value="json">JSON 模式</option><option value="schema">可用时指定 Schema</option>
+                            </select>
+                          </label>
+                          <p className="text-[10px] sm:col-span-3 text-px-muted">
+                            自动模式在 Google 接口使用结构化输出。导演大纲与弹幕可用 Schema，结算保留动态字段。Anthropic 仅为有 Schema 的任务启用。
+                            {isGemini4
+                              ? "Gemini 4 仅使用推理强度。原思考预算保留但不发送，极低按低处理。"
+                              : "Gemini 3 系列可选推理强度，2.5 系列可填预算。Claude 使用自适应强度或手动预算，请按模型支持情况选择。"}
+                          </p>
                           <label className="block">
-                            <span className="text-[10px] text-px-muted">推理思考强度 (reasoning_effort)</span>
+                            <span className="text-[10px] text-px-muted">推理强度 · 优先于思考预算</span>
                             <select
                               value={String(ep.reasoning_effort ?? "")}
                               onChange={(e) =>
@@ -827,10 +866,19 @@ export function SettingsModal({
                               className="pixel-input w-full mt-0.5 px-2 py-1 text-xs"
                             >
                               <option value="">不指定（默认）</option>
-                              <option value="minimal">极低 (minimal)</option>
+                              {(!isGemini4 || ep.reasoning_effort === "minimal") && (
+                                <option value="minimal" disabled={isGemini4}>
+                                  {isGemini4 ? "极低（按低发送）" : "极低 (minimal)"}
+                                </option>
+                              )}
                               <option value="low">低 (low)</option>
                               <option value="medium">中 (medium)</option>
                               <option value="high">高 (high)</option>
+                              {(supportsXHigh || ep.reasoning_effort === "xhigh") && (
+                                <option value="xhigh" disabled={!supportsXHigh}>
+                                  {supportsXHigh ? "超高 (xhigh)" : isGemini4 ? "超高（按高发送）" : "超高（已保留，不发送）"}
+                                </option>
+                              )}
                             </select>
                           </label>
                           <label className="block">
@@ -838,6 +886,7 @@ export function SettingsModal({
                             <div className="flex items-center gap-1 mt-0.5">
                               <input
                                 type="checkbox"
+                                disabled={isGemini4}
                                 checked={Boolean(ep.thinking_enabled)}
                                 onChange={(e) => updateExtra(item.role, "thinking_enabled", e.target.checked)}
                                 title="启用显式 thinking.budget_tokens"
@@ -848,7 +897,7 @@ export function SettingsModal({
                                 step={512}
                                 min={0}
                                 max={32768}
-                                disabled={!ep.thinking_enabled}
+                                disabled={isGemini4 || !ep.thinking_enabled}
                                 value={ep.thinking_budget !== undefined ? String(ep.thinking_budget) : ""}
                                 onChange={(e) =>
                                   updateExtra(
@@ -902,7 +951,7 @@ export function SettingsModal({
                             />
                           </label>
                           <label className="block sm:col-span-2">
-                            <span className="text-[10px] text-px-muted">自定义额外 JSON (extra_body，可选)</span>
+                            <span className="text-[10px] text-px-muted">OpenAI 兼容专用 · extra_body</span>
                             <input
                               type="text"
                               value={
@@ -925,14 +974,6 @@ export function SettingsModal({
               })}
 
               <p className="text-xs text-px-muted">初次使用只需填写默认模型。测试会发送两条短请求，可能产生费用，不发送剧情。</p>
-              <div className="pref-save flex flex-wrap gap-2 justify-end">
-                <PixelButton variant="secondary" disabled={saving} onClick={() => void handleSaveModels(true)}>
-                  保存并测试生成
-                </PixelButton>
-                <PixelButton variant="primary" disabled={saving} onClick={() => void handleSaveModels()}>
-                  {saving ? "保存中..." : "保存模型设置"}
-                </PixelButton>
-              </div>
             </div>
           )}
 
@@ -969,6 +1010,16 @@ export function SettingsModal({
             </div>
           )}
         </div>
+        {tab === "model" && (
+          <div className="pref-save text-xs flex flex-wrap gap-2 justify-end">
+            <PixelButton variant="secondary" disabled={saving} onClick={() => void handleSaveModels(true)}>
+              保存并测试生成
+            </PixelButton>
+            <PixelButton variant="primary" disabled={saving} onClick={() => void handleSaveModels()}>
+              {saving ? "保存中..." : "保存模型设置"}
+            </PixelButton>
+          </div>
+        )}
       </PixelBox>
     </div>
   );

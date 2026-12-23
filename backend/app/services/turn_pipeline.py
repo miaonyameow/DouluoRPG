@@ -461,7 +461,7 @@ async def run_state_clerk(
         ids=[str(e["id"]) for e in save_snapshot["待复信"]]
         messages[-1]["content"]+="\n本轮还须完成复信。event.回信的键必须为 "+json.dumps(ids)+"，逐封回应原信问题，不要只写问候。"
     messages[-1]["content"]+="\n核对在场者：直接对话属于 witnessed，证据用正文中包含说话人姓名的原句，不得改写。"
-    raw = await chat_completion("state_clerk", messages, temperature=0.2)
+    raw = await chat_completion("state_clerk", messages, temperature=0.2, output="settlement")
     data = extract_and_clean_json(raw)
     return StateClerkOutput.model_validate(data)
 

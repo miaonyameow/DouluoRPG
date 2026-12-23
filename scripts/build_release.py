@@ -30,7 +30,19 @@ README_CONTENT = f"""# 斗罗手记 AI 跑团（{VERSION} Release）
 2. 完整解压到新的可写目录，双击 一键启动.bat。关闭控制台将停止服务。
 3. 可以先体验试玩序章。正式游玩请在设置中配置自己的模型服务及 API Key，使用可能收费。
 
-## V0.4.9 外部扩展
+## V0.5.9 多模型协议
+设置 → 模型中可选 OpenAI 兼容、Google Vertex AI、Gemini AI Studio 和 Anthropic Messages。切换协议后重新填写凭据。
+Vertex 推荐使用本机 ADC。也可选择服务账号 JSON、标准 API Key、Express Mode 或原生中转。中转只填写中转密钥。
+本机模型方案和当前配置均可能包含凭据，请勿分享游戏数据库。启用备用模型后剧情可能发送到另一服务并产生费用。
+详细说明见 MODEL_GUIDE.md。
+
+## 可选 MOD
+在 https://github.com/miaonyameow/DouluoRPG/releases/tag/{VERSION} 单独下载所需的 ZIP，无需解压。
+- 沧月九尾天狐适用于三个时代，可结识苏沧月。
+- 双太刀剑豪会替换常规魂环成长，建议新建角色时启用。
+- 小霍娘适用于斗罗二，可追踪霍雨瞳的身份线索，也可亲自扮演她。
+
+## 外部扩展
 在工具 → 管理 MOD 中选择 ZIP 或拖入文件，安装后在存档内启用。扩展也可以直接放入游戏根目录的 mods 文件夹，然后重新扫描。
 代码型扩展可访问本机、密钥和游戏数据，仅信任你了解的作者。卸载后重启程序可清除已执行的代码。
 升级前备份 data 和 mods。新目录中放回原有 mods 后重新确认信任。缺失依赖时可以阅读、重新安装或创建本体副本。
@@ -120,10 +132,6 @@ README_CONTENT = f"""# 斗罗手记 AI 跑团（{VERSION} Release）
 - 最近 15 回合支持快照回溯。重生成或当场纠偏成功后会替换目标回合及之后的剧情，请先确认范围。
 - 此为本体版，不附带 MOD。个人存档及模型密钥不在发布包中。
 
-## 可选增强：原著 1,802 万字离线检索库
-- 本发布包为控制体积未内置 349 MB 的原著全文索引库 `douluo_lore.db`，不影响任何核心游玩、世界书、武魂库与大小事件推演功能。
-- 如您本地已构建 `douluo_lore.db`，只需直接放入 `data/` 目录重启即可解锁全书 FTS5 原文检索与章节节选佐证。
-
 ## 常见问题
 - 提示未找到 Python：请安装 Python 3.10+ 并勾选 `Add python.exe to PATH`。
 - 游玩完毕后：直接关闭黑色控制台窗口或在窗口内按 `Ctrl + C` 即可安全停止服务，所有进度已实时写入 `data/game.db`。
@@ -186,6 +194,8 @@ def main() -> None:
     bat_crlf = bat_text.replace("\r\n", "\n").replace("\n", "\r\n")
     (STAGE_DIR / "一键启动.bat").write_bytes(bat_crlf.encode("utf-8"))
     (STAGE_DIR / "README_RELEASE.txt").write_text(README_CONTENT, encoding="utf-8")
+
+    shutil.copy2(PROJECT_ROOT/"MODEL_GUIDE.md", STAGE_DIR/"MODEL_GUIDE.md")
 
     # 2. Copy clean backend
     _copy_backend(STAGE_DIR / "backend")
